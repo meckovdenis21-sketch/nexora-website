@@ -1,6 +1,7 @@
 'use strict';
 
 const message = document.querySelector('#bot-message');
+const userMessage = document.querySelector('#user-message');
 const options = document.querySelector('#bot-options');
 const restart = document.querySelector('#restart');
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
@@ -10,6 +11,24 @@ const briefText = document.querySelector('#brief-text');
 const initialBrief = briefText.value;
 const copyButton = document.querySelector('#copy-brief');
 const copyStatus = document.querySelector('#copy-status');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let chatAnimations = [];
+
+function animateChat(items) {
+  chatAnimations.forEach((animation) => animation.cancel());
+  chatAnimations = [];
+  if (reducedMotion.matches) return;
+  chatAnimations = items.filter((item) => !item.hidden).map((item, index) =>
+    item.animate(
+      [{ opacity: 0.25, transform: 'translateY(6px)' }, { opacity: 1, transform: 'translateY(0)' }],
+      { duration: 230, delay: index * 75, easing: 'ease-out', fill: 'backwards' },
+    ),
+  );
+}
+
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) chatAnimations.forEach((animation) => animation.cancel());
+});
 
 function showBotStep(text, choices, onChoice, moveFocus = true) {
   message.textContent = text;
@@ -19,13 +38,21 @@ function showBotStep(text, choices, onChoice, moveFocus = true) {
     button.type = 'button';
     button.className = 'button outline';
     button.textContent = choice;
-    button.addEventListener('click', () => onChoice(choice));
+    button.addEventListener('click', () => {
+      userMessage.textContent = choice;
+      userMessage.hidden = false;
+      onChoice(choice);
+    });
     options.append(button);
   }
-  if (moveFocus) (options.firstElementChild || restart).focus();
+  if (moveFocus) {
+    (options.firstElementChild || restart).focus();
+    animateChat(choices.length ? [userMessage, message, options] : [userMessage, message]);
+  }
 }
 
 function startDemo(moveFocus) {
+  userMessage.hidden = true;
   showBotStep(
     'Здравствуйте! Я помогу выбрать услугу и время визита. Начнём?',
     ['Записаться', 'Что умеет бот?'],
@@ -76,7 +103,17 @@ function addContact(label, url) {
 }
 
 if (/^[a-zA-Z0-9_]{5,32}$/.test(telegram)) {
-  addContact('Связаться с NEXORA в Telegram', `https://t.me/${telegram}`);
+  const directUrl = `https://t.me/${telegram}?direct`;
+  addContact('Связаться с NEXORA в Telegram', directUrl);
+  for (const link of document.querySelectorAll('[data-telegram]')) {
+    link.href = directUrl;
+  }
+
+  const briefLink = document.createElement('a');
+  briefLink.className = 'button primary';
+  briefLink.href = directUrl;
+  briefLink.textContent = 'Открыть диалог в Telegram';
+  document.querySelector('#brief-actions').append(briefLink);
 }
 if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
   const encodedEmail = encodeURIComponent(email).replace('%40', '@');
@@ -97,7 +134,7 @@ copyButton.hidden = false;
 copyButton.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(briefText.value);
-    copyStatus.textContent = 'Бриф скопирован.';
+    copyStatus.textContent = 'Бриф скопирован. Вставьте его в сообщении в Telegram.';
   } catch {
     briefText.focus();
     briefText.select();
@@ -105,3 +142,99 @@ copyButton.addEventListener('click', async () => {
   }
 });
 briefText.addEventListener('input', () => { copyStatus.textContent = ''; });
+
+const hero = document.querySelector('.hero');
+const heroLight = document.querySelector('.hero-light');
+const frame = document.querySelector('.workflow');
+const nodes = [...frame.querySelectorAll('.node')];
+const wires = [...frame.querySelectorAll('.wire span')];
+const meter = document.querySelector('.scroll-meter span');
+reducedMotion.addEventListener('change', () => {
+  if (!reducedMotion.matches) return;
+  wires.forEach((signal) => signal.getAnimations().forEach((animation) => animation.cancel()));
+  heroLight.style.removeProperty('--drift-x');
+  heroLight.style.removeProperty('--drift-y');
+});
+
+for (const node of nodes) {
+  node.disabled = false;
+  node.addEventListener('click', () => {
+    for (const step of nodes) step.setAttribute('aria-pressed', String(step === node));
+    const selected = nodes.indexOf(node);
+    for (const [index, signal] of wires.entries()) {
+      signal.getAnimations().forEach((animation) => animation.cancel());
+      if (reducedMotion.matches || (selected === 2 && index === 0)) continue;
+      signal.animate(
+        [{ opacity: 0, transform: 'translateY(-5px)' },
+          { opacity: 1, offset: 0.3 },
+          { opacity: 0, transform: 'translateY(22px)' }],
+        { duration: 450, delay: selected < 2 ? index * 190 : 0, easing: 'ease-out' },
+      );
+    }
+  });
+}
+
+let paintRequest = 0;
+let pointer = null;
+const pointerTargets = [hero, ...document.querySelectorAll('.card')];
+
+function paint() {
+  paintRequest = 0;
+  const root = document.documentElement;
+  const distance = root.scrollHeight - root.clientHeight;
+  const progress = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+  meter.style.transform = `scaleX(${progress})`;
+
+  if (!pointer || reducedMotion.matches) return;
+  const { target, x, y } = pointer;
+  const bounds = target.getBoundingClientRect();
+  const localX = x - bounds.left;
+  const localY = y - bounds.top;
+  if (target === hero) {
+    heroLight.style.setProperty('--drift-x', `${(localX / bounds.width - 0.5) * 70}px`);
+    heroLight.style.setProperty('--drift-y', `${(localY / bounds.height - 0.5) * 48}px`);
+  } else {
+    target.style.setProperty('--spot-x', `${localX}px`);
+    target.style.setProperty('--spot-y', `${localY}px`);
+  }
+}
+
+function schedulePaint() {
+  if (!paintRequest) paintRequest = requestAnimationFrame(paint);
+}
+
+for (const target of pointerTargets) {
+  target.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch' || reducedMotion.matches) return;
+    pointer = { target, x: event.clientX, y: event.clientY };
+    schedulePaint();
+  });
+  target.addEventListener('pointerleave', () => {
+    pointer = null;
+    if (target === hero) {
+      heroLight.style.removeProperty('--drift-x');
+      heroLight.style.removeProperty('--drift-y');
+    }
+  });
+}
+
+window.addEventListener('scroll', schedulePaint, { passive: true });
+window.addEventListener('resize', schedulePaint);
+window.addEventListener('hashchange', schedulePaint);
+new ResizeObserver(schedulePaint).observe(document.body);
+schedulePaint();
+
+const reveal = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    if (!reducedMotion.matches && !entry.target.matches(':focus-within')) {
+      entry.target.classList.add('reveal-in');
+    }
+    reveal.unobserve(entry.target);
+  }
+}, { threshold: 0.15 });
+
+for (const element of document.querySelectorAll('.section h2, .card, .service-list article, .demo, .steps li, .faq details, .contact')) {
+  if (element.matches('.demo h2, .contact h2')) continue;
+  reveal.observe(element);
+}
