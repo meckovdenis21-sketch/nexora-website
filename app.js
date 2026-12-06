@@ -76,7 +76,7 @@ function addContact(label, url) {
 }
 
 if (/^[a-zA-Z0-9_]{5,32}$/.test(telegram)) {
-  addContact('Написать в Telegram →', `https://t.me/${telegram}`);
+  addContact('Связаться с NEXORA в Telegram', `https://t.me/${telegram}`);
 }
 if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
   const encodedEmail = encodeURIComponent(email).replace('%40', '@');
