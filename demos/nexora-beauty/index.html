@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191511">
+  <meta name="description" content="NEXORA Beauty — интерактивная демонстрация системы автоматизации салона красоты.">
+  <title>NEXORA Beauty — студия красоты</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="demo-strip"><span>ДЕМОНСТРАЦИЯ NEXORA DIGITALOPS</span><div><button data-open="chat">Telegram</button><button data-open="admin">Панель салона →</button></div></div>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="NEXORA Beauty, на главную">NEXORA<span>BEAUTY</span></a>
+    <nav aria-label="Основное меню"><a href="#services">Услуги</a><a href="#team">Мастера</a><a href="#contacts">Контакты</a></nav>
+    <button class="outline" data-open="visits">Мои визиты</button>
+  </header>
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">СТУДИЯ КРАСОТЫ</p>
+        <h1 id="hero-title">Красота<br><em>в деталях</em></h1>
+        <p class="hero-description">Стрижки, маникюр и архитектура бровей. Выберите мастера и запишитесь на удобное время.</p>
+        <button class="primary" data-open="book">Записаться онлайн <span aria-hidden="true">→</span></button>
+      </div>
+      <figure class="hero-image"><img src="assets/studio.webp" alt="Интерьер концепции NEXORA Beauty с арочными зеркалами и мягким светом" fetchpriority="high"></figure>
+    </section>
+    <div class="studio-info"><span>Волосы · Ногти · Брови</span><span id="hours">Расписание зависит от мастера</span><a href="#services">Смотреть услуги ↓</a></div>
+    <section id="services" class="section">
+      <div class="section-heading"><div><p class="eyebrow">ПРАЙС-ЛИСТ</p><h2>Услуги студии</h2></div><div id="filters" class="filters" aria-label="Категории услуг"></div></div>
+      <div id="services-list" class="services-list" aria-live="polite"></div>
+    </section>
+    <section id="team" class="section team"><p class="eyebrow">КОМАНДА</p><h2>Мастера студии</h2><div id="masters" class="masters"></div></section>
+    <section class="section details-section">
+      <div class="loyalty"><p class="eyebrow">ПРОГРАММА ЛОЯЛЬНОСТИ</p><h2>5% баллами</h2><p>За завершённые визиты начисляются демонстрационные баллы. Баланс виден в «Моих визитах».</p><button class="outline" data-open="visits">Посмотреть баланс</button></div>
+      <div><p class="eyebrow">FAQ</p><h2>Перед визитом</h2><div id="faq"></div></div>
+    </section>
+  </main>
+  <footer id="contacts">
+    <div><a class="brand" href="#top">NEXORA<span>BEAUTY</span></a><p>Вымышленный салон. У демонстрации нет физического адреса и телефона.</p></div>
+    <div><p class="eyebrow">СВЯЗЬ СО СТУДИЕЙ NEXORA</p><a href="https://t.me/nexora_digitalops?direct">Обсудить аналогичное решение →</a></div>
+  </footer>
+  <dialog id="dialog" aria-labelledby="dialog-title">
+    <div class="dialog-head"><h2 id="dialog-title"></h2><button class="close outline" type="button" aria-label="Закрыть">×</button></div>
+    <p id="notice" role="status"></p><div id="panel"></div>
+  </dialog>
+  <p id="boot-error" class="boot-error" role="alert" hidden></p>
+  <noscript>Для интерактивных функций требуется JavaScript.</noscript>
+</body>
+</html>
