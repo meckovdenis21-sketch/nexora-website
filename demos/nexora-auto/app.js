@@ -24,7 +24,7 @@ function start({ company, theme, brands, services, statuses, transitions, text }
   const fresh = service => ({brand:'',model:'',year:'',service:service || '',problem:'',desired:''});
   const sample = (id, brand, model, year, status, service, history, more = {}) => ({
     id,brand,model,year,status,service,desired:'',cost:null,master:'',comment:'',eta:'',offer:null,
-    history:history.map(step => ({status:step,at:'2026-01-15T08:30:00Z'})),...more
+    history:history.map((step,index) => ({status:step,at:new Date(Date.UTC(2026,0,15,8,30 + index * 45)).toISOString()})),...more
   });
   const seed = () => ({orders:[
     sample('AUTO-1042','Toyota','Camry',2020,'approval','brakes',['new','confirmed','received','diagnosis','approval'],{cost:1500,master:'Мастер смены А',comment:'Осмотр завершён. Ожидается решение по дополнительным работам.',eta:'2026-01-16T15:00',offer:{title:'Замена комплекта передних колодок',cost:6800,state:'pending'}}),
@@ -34,7 +34,7 @@ function start({ company, theme, brands, services, statuses, transitions, text }
   ]});
   let local = live ? {orders:[]} : read();
   let draft = fresh(), step = 0, selected = '', lookup = '', clientOrder = null;
-  let calcService = services[0][0], dashboardMode = 'board', filter = '', filterStatus = '';
+  let calcService = services[0][0], dashboardMode = 'board', filter = '', filterStatus = '', dashboardGroup = 'all';
   let auth = '', trackingKey = '', showCredentials = false, requestKey = '', callbackVersion = 0, saving = false, focusHeading = false;
   let botMessages = [{message:'Здравствуйте! Выберите действие в меню симулятора.'}];
   let priorRoute = '';
@@ -120,12 +120,43 @@ function start({ company, theme, brands, services, statuses, transitions, text }
       ${company.links.map(([label,url]) => `<a class="text-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)} ${arrow}</a>`).join('') || '<p class="muted">Демонстрационный автосервис.</p>'}</div>`;
   }
 
+  const stages = [
+    ['confirmed','Запись','Время визита'],
+    ['received','Приёмка','Передача автомобиля'],
+    ['diagnosis','Диагностика','Осмотр автомобиля'],
+    ['approval','Согласование','Решение по работам'],
+    ['repair','Ремонт','Выполнение работ'],
+    ['ready','Выдача','Подготовка к выдаче'],
+  ];
+
+  function routeMap(order, compact = false) {
+    const seen = new Set(order.history.map(entry => entry.status));
+    if (order.status === 'done') seen.add('ready');
+    return `<ol class="repair-map ${compact ? 'compact' : ''}" aria-label="Этапы ремонта">
+      ${stages.map(([id,label,description],index) => {
+        const active = id === order.status;
+        return `<li class="${active ? 'current' : seen.has(id) ? 'complete' : ''}" ${active ? 'aria-current="step"' : ''}>
+          <span class="stop" aria-hidden="true">${String(index+1).padStart(2,'0')}</span><strong>${label}</strong>
+          <small>${active ? (compact ? 'Сейчас' : statuses[id]) : seen.has(id) ? 'Пройдено' : description}</small></li>`;
+      }).join('')}</ol>`;
+  }
+
+  function demoPreview() {
+    const order = known('AUTO-1042');
+    if (!order || live) return '';
+    return `<section class="wrap section service-console"><div class="head"><div><p class="eyebrow">Кабинет клиента</p><h2>Что с автомобилем?</h2></div>
+      ${link('Открыть тестовый заказ ↗','track/'+order.id,'ghost')}</div>
+      <article class="console-card"><div class="console-top"><div><p class="mono muted">Тестовый заказ · ${order.id}</p><h3>${esc(car(order))}</h3></div><p class="tag">${esc(statuses[order.status])}</p></div>
+      ${routeMap(order,true)}<div class="console-foot"><p>Согласованная стоимость <strong>${money(order.cost)}</strong></p><p>Предварительная готовность <strong>${esc(date(order.eta))}</strong></p><a class="text-link" href="#track/${order.id}">Комментарий мастера и история ${arrow}</a></div></article>
+      <div class="demo-navigation"><a href="#calc"><strong>Калькулятор</strong><span>Работы и запчасти ${arrow}</span></a><a href="#dashboard"><strong>Панель мастера</strong><span>Kanban и заявки ${arrow}</span></a><a href="#bot"><strong>Telegram</strong><span>Симулятор записи ${arrow}</span></a></div></section>`;
+  }
+
   function home() {
     return `<section class="hero"><div class="wrap hero-inner"><div class="hero-copy"><p class="eyebrow">${esc([company.name,company.city].filter(Boolean).join(' · '))}</p>
       <h1 tabindex="-1">Ремонт<br><em>под контролем</em></h1><p class="lede">Запишитесь в сервис и следите за ремонтом. Согласуйте работы и узнайте, когда можно забрать автомобиль.</p>
       <div class="actions">${link('Записаться на сервис ↗','book')}${link('Отследить ремонт','track','ghost')}</div></div>
       <img class="hero-art" src="assets/vehicle.svg" width="850" height="500" alt=""><div class="hero-meta mono"><span>Запись / Диагностика / Выдача</span><span>● ${live ? 'Сервис' : 'Интерактивное демо'}</span></div></div></section>
-      ${catalog(false)}${faq()}<section class="wrap section"><div class="head"><h2>Контакты</h2></div>${contacts()}</section>`;
+      ${demoPreview()}${catalog(false)}${faq()}<section class="wrap section"><div class="head"><h2>Контакты</h2></div>${contacts()}</section>`;
   }
 
   const steps = ['Марка автомобиля','Модель и год','Услуга','Описание проблемы','Предварительный расчёт','Желаемые дата и время','Подтверждение заявки'];
@@ -144,7 +175,7 @@ function start({ company, theme, brands, services, statuses, transitions, text }
       <div class="steps" aria-hidden="true">${steps.map((_,i)=>`<span class="${i<=step?'active':''}"></span>`).join('')}</div>
       <p class="eyebrow">Шаг ${step+1} из 7</p><h2 style="font-size:clamp(1.6rem,4vw,2.4rem)">${steps[step]}</h2>${fields[step]()}
       <div class="actions">${step ? button('Назад','back') : ''}${submit(step === 6 ? 'Создать заявку' : 'Продолжить ↗')}</div></form>
-      <aside class="panel stack"><h3>Ваша заявка</h3>${row('Автомобиль',esc([draft.brand,draft.model,draft.year].filter(Boolean).join(' ') || '—'))}${row('Услуга',draft.service ? esc(serviceName(draft)) : '—')}${row('Желаемое время',esc(date(draft.desired)))}</aside></div>`);
+      <aside class="panel stack booking-side"><h3>Маршрут записи</h3><ol class="booking-map">${steps.map((label,index)=>`<li class="${index === step ? 'current' : index < step ? 'complete' : ''}" ${index === step ? 'aria-current="step"' : ''}><span aria-hidden="true">${String(index+1).padStart(2,'0')}</span>${label}</li>`).join('')}</ol><h3>Ваша заявка</h3>${row('Автомобиль',esc([draft.brand,draft.model,draft.year].filter(Boolean).join(' ') || '—'))}${row('Услуга',draft.service ? esc(serviceName(draft)) : '—')}${row('Желаемое время',esc(date(draft.desired)))}</aside></div>`);
   }
 
   function tracking() {
@@ -153,25 +184,36 @@ function start({ company, theme, brands, services, statuses, transitions, text }
     if (!order) return section('Статус ремонта',lookupForm + (lookup ? '<p class="muted">Заказ недоступен. Проверьте код и секрет.</p>' : ''));
     const offer = order.offer;
     const credentials = live && showCredentials ? `<article class="panel stack"><p>Сохраните код и секрет заказа. Они понадобятся при следующем входе.</p>${row('Код',esc(order.id))}${field('Секрет заказа','new-secret',trackingKey,'readonly')}${button('Скрыть секрет','hide-secret')}</article>` : '';
-    return section('Статус ремонта',`<div class="split"><div class="stack">${credentials}<article class="panel stack"><p class="eyebrow">${esc(order.id)}</p><h2>${esc(car(order))}</h2><p class="tag">${esc(statuses[order.status])}</p>
+    return section('Статус ремонта',`<div class="panel repair-overview"><div class="console-top"><h2>Маршрут автомобиля</h2><p class="mono muted">${esc(order.id)}</p></div>${routeMap(order)}</div><div class="split"><div class="stack">${credentials}<article class="panel stack"><h2>${esc(car(order))}</h2><p class="tag">${esc(statuses[order.status])}</p>
       ${row('Услуга',esc(serviceName(order)))}${row('Согласованная стоимость',money(order.cost))}${row('Предварительная готовность',esc(date(order.eta)))}
       <p>${esc(order.comment || 'Комментарий ещё не добавлен.')}</p></article>
-      ${offer ? `<article class="panel stack"><h3>Дополнительные работы</h3>${row(esc(offer.title),money(offer.cost))}${offer.state === 'pending' && order.status === 'approval' ? `<div class="actions">${button('Согласовать','decision','data-value="accepted"','primary')}${button('Отклонить','decision','data-value="declined"')}</div>` : `<p class="tag">${({accepted:'Согласовано',declined:'Отклонено',pending:'Закрыто без решения'})[offer.state]}</p>`}</article>` : ''}</div>
-      <div class="stack"><article class="panel stack"><h3>История ремонта</h3><ol class="timeline">${order.history.map(entry=>`<li><strong>${esc(entry.note || statuses[entry.status])}</strong><br><span class="muted">${esc(date(entry.at))}</span></li>`).join('')}</ol></article>${lookupForm}</div></div>`,live ? '' : 'Клиентский кабинет · демо');
+</div>
+      <div class="stack">${offer ? `<article class="panel stack approval-card"><h3>Дополнительные работы</h3>${row(esc(offer.title),money(offer.cost))}${offer.state === 'pending' && order.status === 'approval' ? `<div class="actions">${button('Согласовать','decision','data-value="accepted"','primary')}${button('Отклонить','decision','data-value="declined"')}</div>` : `<p class="tag">${({accepted:'Согласовано',declined:'Отклонено',pending:'Закрыто без решения'})[offer.state]}</p>`}</article>` : ''}<article class="panel stack"><h3>История ремонта</h3><ol class="timeline">${order.history.map(entry=>`<li><strong>${esc(entry.note || statuses[entry.status])}</strong><br><span class="muted">${esc(date(entry.at))}</span></li>`).join('')}</ol></article>${lookupForm}</div></div>`,live ? '' : 'Клиентский кабинет · демо');
   }
 
   function admin() {
     if (live && !auth) return section('Панель автосервиса',`<form class="panel stack" data-form="login">${field('Пароль администратора','password','','type="password" required autocomplete="current-password"')}<div>${submit('Войти')}</div></form>`);
     const all = local.orders;
-    const orders = all.filter(order => (!filterStatus || filterStatus === order.status) &&
+    const groups = {
+      all: ['Все заказы',Object.keys(statuses)],
+      intake: ['Приёмка',['new','confirmed','received']],
+      workshop: ['В работе',['diagnosis','approval','repair']],
+      release: ['Выдача',['ready','done','cancelled']],
+    };
+    const orders = all.filter(order => groups[dashboardGroup][1].includes(order.status) && (!filterStatus || filterStatus === order.status) &&
       [order.id,car(order),serviceName(order),order.master].join(' ').toLowerCase().includes(filter.toLowerCase()));
     const order = known(selected);
-    const ticket = item => `<button class="ticket" type="button" data-action="ticket" data-value="${esc(item.id)}"><strong>${esc(car(item))}</strong><span class="muted">${esc(item.id + ' · ' + serviceName(item))}</span>${dashboardMode === 'list' ? `<span class="tag">${esc(statuses[item.status])}</span>` : ''}</button>`;
+    const ticket = item => `<button class="ticket" type="button" data-action="ticket" data-value="${esc(item.id)}"><strong>${esc(car(item))}</strong><span class="muted">${esc(item.id + ' · ' + serviceName(item))}</span>${dashboardMode === 'board' && item.master ? `<small>${esc(item.master)}</small>` : ''}</button>`;
+    const table = orders.length ? `<div class="order-table" tabindex="0" role="region" aria-label="Таблица заказов"><table><thead><tr>
+      <th scope="col">Автомобиль и заявка</th><th scope="col">Статус</th><th scope="col">Желаемое время</th><th scope="col">Мастер</th><th scope="col">Стоимость</th>
+      </tr></thead><tbody>${orders.map(item=>`<tr><th scope="row">${ticket(item)}</th><td><span class="tag">${esc(statuses[item.status])}</span></td><td>${esc(date(item.desired))}</td><td>${esc(item.master || '—')}</td><td>${money(item.cost)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="panel">Заявки по фильтру отсутствуют.</p>';
+
     return section('Панель автосервиса',`<div class="stack">
       <div class="stats">${[['Всего',all.length],['Новые',all.filter(o=>o.status==='new').length],['В работе',all.filter(o=>['received','diagnosis','approval','repair'].includes(o.status)).length],['К выдаче',all.filter(o=>o.status==='ready').length]].map(([label,n])=>`<div class="card"><strong>${n}</strong><p class="muted">${label}</p></div>`).join('')}</div>
+      <div class="board-tabs" role="group" aria-label="Этапы работы сервиса">${Object.entries(groups).map(([id,[label,columns]]) => button(`${label} <span>${all.filter(order=>columns.includes(order.status)).length}</span>`,'group',`data-value="${id}" aria-pressed="${id===dashboardGroup}"`)).join('')}</div>
       <form class="panel stack" data-form="filter"><div class="pair">${field('Поиск по заказам','query',filter,'type="search"')}<label class="field">Статус<select aria-label="Статус" name="status">${option('','Все статусы',filterStatus)}${Object.entries(statuses).map(([id,label])=>option(id,label,filterStatus)).join('')}</select></label></div>
       <div class="actions">${submit('Применить')}${button(dashboardMode === 'board' ? 'Список заказов' : 'Kanban-доска','mode')}${button('Экспорт CSV','csv')}${live ? button('Выйти','logout') : ''}</div></form>
-      ${dashboardMode === 'board' ? `<div class="board" tabindex="0" aria-label="Kanban-доска">${Object.entries(statuses).map(([id,label])=>`<section class="column"><h3>${esc(label)} · ${orders.filter(item=>item.status===id).length}</h3>${orders.filter(item=>item.status===id).map(ticket).join('')}</section>`).join('')}</div>` : `<div>${orders.map(ticket).join('') || '<p>Заявки по фильтру отсутствуют.</p>'}</div>`}
+      ${dashboardMode === 'board' ? `<div class="board" tabindex="0" aria-label="Kanban-доска">${Object.entries(statuses).filter(([id])=>groups[dashboardGroup][1].includes(id)).map(([id,label])=>`<section class="column" data-stage="${id}"><h3>${esc(label)} · ${orders.filter(item=>item.status===id).length}</h3>${orders.filter(item=>item.status===id).map(ticket).join('')}</section>`).join('')}</div>` : table}
       ${order ? editor(order) : ''}</div>`,live ? 'NEXORA Auto Dashboard' : 'NEXORA Auto Dashboard · синтетические данные');
   }
 
@@ -193,9 +235,15 @@ function start({ company, theme, brands, services, statuses, transitions, text }
 
   function bot() {
     if (live) return section('Telegram',`<div class="panel stack"><p>Бот использует общую базу заявок с сайтом.</p>${company.botUrl ? `<a class="text-link" href="${esc(company.botUrl)}" rel="noopener noreferrer" target="_blank">Открыть бота ${arrow}</a>` : '<p class="muted">Адрес бота не настроен.</p>'}</div>`);
-    return section('Симулятор Telegram',`<div class="split"><div class="panel stack"><h3>NEXORA Auto Bot</h3><div class="chat" role="log">${botMessages.slice(-6).map(item=>`<p class="bubble ${item.mine?'mine':''}">${esc(item.message)}</p>`).join('')}</div>
-      ${botFollowup()}<div class="actions">${Object.entries(botActions).map(([action,label])=>button(label,action)).join('')}</div></div>
-      <aside class="panel stack"><p class="tag">Симуляция в браузере</p><p>Заявки, статусы и отмена синхронизируются с демонстрационной панелью. Сообщения в Telegram не отправляются.</p></aside></div>`);
+    return section('Симулятор Telegram',`<div class="telegram-layout"><div class="phone">
+      <div class="phone-head"><img src="assets/mark.svg" width="40" height="40" alt=""><div><h3>NEXORA Auto Bot</h3><p>Симуляция в браузере</p></div></div>
+      <div class="chat" role="log">${botMessages.slice(-6).map(item=>`<p class="bubble ${item.mine?'mine':''}">${esc(item.message)}</p>`).join('')}</div>
+      <div class="phone-actions">${botFollowup()}<div class="bot-keyboard">${Object.entries(botActions).map(([action,label])=>button(label,action,`aria-pressed="${action===botLast}"`)).join('')}</div></div></div>
+      <aside class="panel stack telegram-context"><h3>Заявки в симуляторе</h3>
+      <p class="muted">Данные синхронизируются с демонстрационной панелью. Сообщения в Telegram не отправляются.</p>
+      ${local.orders.slice(0,4).map(order=>`<a class="bot-order" href="#track/${esc(order.id)}"><span><strong>${esc(car(order))}</strong><small>${esc(order.id)}</small></span><span class="tag">${esc(statuses[order.status])}</span></a>`).join('')}
+      ${link('Открыть панель мастера ↗','dashboard','ghost')}</aside></div>`);
+
   }
 
   let botLast = '';
@@ -225,6 +273,8 @@ function start({ company, theme, brands, services, statuses, transitions, text }
       calc:()=>section('Калькулятор стоимости',`<div class="split"><form class="panel stack" data-form="calc"><label class="field">Услуга<select aria-label="Услуга" name="service">${serviceOptions(calcService)}</select></label><div>${submit('Рассчитать')}</div></form>
         <div class="panel stack" aria-live="polite">${estimate(calcService)}${link('Записаться с этой услугой','book/'+calcService,'ghost')}</div></div>`)};
     view.innerHTML = (Object.hasOwn(pages,page) ? pages[page] : home)();
+    const chat = view.querySelector('.chat');
+    if (chat) chat.scrollTop = chat.scrollHeight;
     document.querySelectorAll('nav a').forEach(anchor => {
       if (anchor.hash === '#' + page) anchor.setAttribute('aria-current','page');
       else anchor.removeAttribute('aria-current');
@@ -351,6 +401,7 @@ function start({ company, theme, brands, services, statuses, transitions, text }
       case 'back': Object.assign(draft,Object.fromEntries(new FormData(view.querySelector('form')))); step--; break;
       case 'ticket': selected = value; break;
       case 'close': selected = ''; break;
+      case 'group': dashboardGroup = value; filterStatus = ''; break;
       case 'mode': dashboardMode = dashboardMode === 'board' ? 'list' : 'board'; break;
       case 'csv': csv(); break;
       case 'logout': await api('admin/logout','POST',{},true); auth=''; local={orders:[]}; selected=''; break;
@@ -381,7 +432,7 @@ function start({ company, theme, brands, services, statuses, transitions, text }
       }
       case 'reset':
         if (confirm('Удалить созданные демонстрационные заявки и восстановить примеры?')) {
-          local=seed(); store(); draft=fresh(); step=0; lookup=''; selected=''; filter=''; filterStatus=''; calcService=services[0][0]; dashboardMode='board'; botLast=''; botMessages=[{message:'Демонстрационные данные восстановлены.'}]; location.hash='home'; toast('Демо сброшено.');
+          local=seed(); store(); draft=fresh(); step=0; lookup=''; selected=''; filter=''; filterStatus=''; calcService=services[0][0]; dashboardMode='board'; dashboardGroup='all'; botLast=''; botMessages=[{message:'Демонстрационные данные восстановлены.'}]; location.hash='home'; toast('Демо сброшено.');
         }
         break;
     }
