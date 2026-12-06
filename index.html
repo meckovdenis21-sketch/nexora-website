@@ -25,7 +25,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="NEXORA — на главную"><span class="mark" aria-hidden="true">✦</span>NEXORA</a>
       <nav aria-label="Основная навигация">
-        <a href="#services">Услуги</a><a href="#demo">Демо</a><a href="#pricing">Тарифы</a>
+        <a href="#services">Услуги</a><a href="#demo">Демо</a><a href="#cases">Кейсы и отзывы</a><a href="#pricing">Тарифы</a>
       </nav>
       <a class="button small outline" href="#contact" data-telegram>Написать в Telegram <span aria-hidden="true">→</span></a>
     </div>
@@ -107,6 +107,79 @@
           <div class="chat-footer"><button id="restart" class="text-button" type="button" hidden>↻ Начать заново</button></div>
         </div>
       </div>
+    </section>
+
+    <section class="section wrap cases" id="cases" aria-labelledby="cases-title">
+      <h2 id="cases-title">Кейсы и отзывы</h2>
+      <article class="card case-card" data-case aria-labelledby="clean-title">
+        <div class="case-copy">
+          <p class="eyebrow">АВТОМАТИЗАЦИЯ КЛИНИНГОВОГО БИЗНЕСА</p>
+          <h3 id="clean-title">NEXORA Clean</h3>
+          <p class="case-status"><span class="signal" aria-hidden="true"></span>Демонстрационный проект</p>
+          <p class="case-intro">Комплексная цифровая система для клининговых компаний, объединяющая сайт, Telegram-бота и панель управления заявками.</p>
+          <div class="actions case-actions">
+            <a class="button primary" href="demos/nexora-clean/" target="_blank" rel="noopener">Попробовать демо <span class="case-arrow" aria-hidden="true"></span></a>
+            <button class="button outline case-disclosure" type="button" aria-expanded="false" aria-controls="clean-details" data-case-details hidden>Подробнее о проекте <span aria-hidden="true">↓</span></button>
+            <a class="case-contact" href="https://t.me/nexora_digitalops?direct" target="_blank" rel="noopener" data-case-contact>Хочу такую систему <span class="case-arrow" aria-hidden="true"></span></a>
+          </div>
+          <p class="case-note" role="status" data-case-copy-status></p>
+          <label class="case-draft" hidden data-case-draft>Текст для заявки в Telegram
+            <textarea rows="3" readonly>Здравствуйте! Хочу обсудить систему наподобие NEXORA Clean для моего бизнеса. Подскажите, с чего начать?</textarea>
+          </label>
+        </div>
+
+        <div class="case-preview" data-case-gallery aria-label="Скриншоты интерфейса NEXORA Clean">
+          <figure class="case-screen">
+            <a href="assets/cases/nexora-clean/website.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот сайта">
+              <img src="assets/cases/nexora-clean/website.jpg" alt="Главная страница NEXORA Clean с предложением уборки и кнопкой расчёта" width="1200" height="780" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="sr-only">Адаптивный сайт</figcaption>
+          </figure>
+          <figure class="case-screen" hidden>
+            <a href="assets/cases/nexora-clean/calculator.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот калькулятора">
+              <img src="assets/cases/nexora-clean/calculator.jpg" width="1200" height="889" alt="Форма расчёта уборки с площадью, датой, допуслугами и итогом, ниже первый шаг оформления" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="sr-only">Калькулятор и оформление заявки</figcaption>
+          </figure>
+          <figure class="case-screen" hidden>
+            <a href="assets/cases/nexora-clean/telegram.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот симулятора Telegram">
+              <img src="assets/cases/nexora-clean/telegram.jpg" width="1200" height="490" alt="Встроенный симулятор Telegram с каталогом услуг и кнопкой расчёта" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="sr-only">Симулятор Telegram</figcaption>
+          </figure>
+          <figure class="case-screen" hidden>
+            <a href="assets/cases/nexora-clean/kanban.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот Kanban">
+              <img src="assets/cases/nexora-clean/kanban.jpg" width="1088" height="627" alt="CRM-панель с тестовыми заявками, пятью статусами, фильтрами и экспортом CSV" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="sr-only">CRM-панель и Kanban</figcaption>
+          </figure>
+          <div class="case-picker" role="group" aria-label="Выбрать скриншот" hidden>
+            <button type="button" aria-pressed="true" data-case-screen="0">Сайт</button>
+            <button type="button" aria-pressed="false" data-case-screen="1">Калькулятор</button>
+            <button type="button" aria-pressed="false" data-case-screen="2">Telegram</button>
+            <button type="button" aria-pressed="false" data-case-screen="3">Kanban</button>
+          </div>
+        </div>
+
+        <div class="case-details" id="clean-details">
+          <div>
+            <h4>От расчёта до подтверждения</h4>
+            <p>Клиент рассчитывает уборку и оставляет заявку в несколько шагов. Менеджер видит её на Kanban-доске, меняет статус, проверяет историю и выгружает данные в CSV.</p>
+            <p>Публичная версия использует синтетические заявки и симулятор Telegram в браузере.</p>
+          </div>
+          <ul class="case-capabilities">
+            <li>Адаптивный сайт и калькулятор уборки</li>
+            <li>Пошаговое оформление заявки</li>
+            <li>Telegram-бот в локальной версии</li>
+            <li>CRM-панель и Kanban-доска</li>
+            <li>Статусы, история и экспорт CSV</li>
+          </ul>
+        </div>
+      </article>
+      <section class="case-reviews" aria-labelledby="reviews-title">
+        <h3 id="reviews-title">Отзывы клиентов</h3>
+        <p>Пока нет опубликованных отзывов.</p>
+      </section>
     </section>
 
     <section class="section wrap" id="benefits" aria-labelledby="benefits-title">

@@ -234,7 +234,53 @@ const reveal = new IntersectionObserver((entries) => {
   }
 }, { threshold: 0.15 });
 
-for (const element of document.querySelectorAll('.section h2, .card, .service-list article, .demo, .steps li, .faq details, .contact')) {
+for (const element of document.querySelectorAll('.section h2, .card, .service-list article, .demo, .steps li, .faq details, .case-card, .contact')) {
   if (element.matches('.demo h2, .contact h2')) continue;
   reveal.observe(element);
+}
+
+for (const project of document.querySelectorAll('[data-case]')) {
+  const disclosure = project.querySelector('[data-case-details]');
+  const detail = document.getElementById(disclosure.getAttribute('aria-controls'));
+  const gallery = project.querySelector('[data-case-gallery]');
+  const screens = [...gallery.querySelectorAll('.case-screen')];
+  const picker = gallery.querySelector('.case-picker');
+  const choices = [...picker.querySelectorAll('[data-case-screen]')];
+
+  function selectScreen(index) {
+    for (const [position, screen] of screens.entries()) screen.hidden = position !== index;
+    for (const choice of choices) choice.setAttribute('aria-pressed', Number(choice.dataset.caseScreen) === index);
+  }
+
+  picker.hidden = false;
+  picker.addEventListener('click', (event) => {
+    const choice = event.target.closest('[data-case-screen]');
+    if (choice) selectScreen(Number(choice.dataset.caseScreen));
+  });
+
+  detail.hidden = true;
+  disclosure.hidden = false;
+  disclosure.addEventListener('click', () => {
+    detail.hidden = !detail.hidden;
+    disclosure.setAttribute('aria-expanded', !detail.hidden);
+    if (!detail.hidden) selectScreen(1);
+  });
+
+  const inquiry = project.querySelector('[data-case-contact]');
+  const draft = project.querySelector('[data-case-draft]');
+  const draftText = draft.querySelector('textarea');
+  const status = project.querySelector('[data-case-copy-status]');
+  if (/^[a-zA-Z0-9_]{5,32}$/.test(telegram)) {
+    inquiry.href = `https://t.me/${telegram}?direct&text=${encodeURIComponent(draftText.value)}`;
+  }
+  inquiry.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(draftText.value);
+      draft.hidden = true;
+      status.textContent = 'Текст скопирован. Вставьте его в сообщении в Telegram.';
+    } catch {
+      draft.hidden = false;
+      status.textContent = 'Скопируйте подготовленный текст и вставьте его в сообщении в Telegram.';
+    }
+  });
 }
