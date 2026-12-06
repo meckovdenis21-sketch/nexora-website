@@ -245,3 +245,17 @@ textarea { display: block; width: 100%; resize: vertical; border: 1px solid #655
   .card:hover, .button:hover, .button:active, .button:hover span { transform: none; }
   .hero-light::before { translate: none; }
 }
+
+.hero-copy { min-width: 0; }
+.hero h1 em { display: block; }
+.hero-price { margin: 18px 0 0; color: var(--muted); font-size: .9rem; }
+.hero-price strong { color: var(--text); }
+.products .card { display: flex; flex-direction: column; }
+.product-action { display: grid; gap: 12px; margin-top: auto; padding-top: 20px; }
+.products .price { font-size: clamp(26px, 3vw, 36px); }
+.products .button { justify-content: space-between; }
+.contact .lead { max-width: 55ch; }
+.brief .actions .button { text-align: center; }
+@media (min-width: 701px) and (max-width: 850px) {
+  .products .button { padding-inline: 10px; }
+}

@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101016">
   <meta name="description" content="NEXORA автоматизирует заявки, запись клиентов и рутинные процессы малого и среднего бизнеса. Telegram-боты и интеграции от 5 000 ₽.">
+  <link rel="canonical" href="https://nexora-digitalops.github.io/">
+  <meta property="og:url" content="https://nexora-digitalops.github.io/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="NEXORA">
   <meta property="og:type" content="website">
   <meta property="og:title" content="NEXORA — автоматизация для бизнеса">
   <meta property="og:description" content="Telegram-боты, запись клиентов и интеграции для малого и среднего бизнеса.">
-  <title>NEXORA — автоматизация для бизнеса</title>
+  <title>NEXORA — Telegram-боты и автоматизация для бизнеса</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <script src="contacts.js" defer></script>
@@ -23,20 +27,21 @@
       <nav aria-label="Основная навигация">
         <a href="#services">Услуги</a><a href="#demo">Демо</a><a href="#pricing">Тарифы</a>
       </nav>
-      <a class="button small outline" href="#contact">Обсудить проект <span aria-hidden="true">→</span></a>
+      <a class="button small outline" href="#contact" data-telegram>Написать в Telegram <span aria-hidden="true">→</span></a>
     </div>
   </header>
-  <main id="main">
+  <main id="main" tabindex="-1">
     <section class="hero wrap" id="top">
       <div class="hero-light" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow"><span class="signal"></span> BUSINESS AUTOMATION STUDIO</p>
-        <h1>Меньше рутины.<br><em>Больше бизнеса.</em></h1>
-        <p class="lead">Настраиваем Telegram-ботов и интеграции, которые принимают заявки, записывают клиентов и освобождают время вашей команды.</p>
+        <h1>Заявки и запись <em>в Telegram</em></h1>
+        <p class="lead">Разрабатываем ботов и интеграции для малого и среднего бизнеса. Клиенты оставляют заявки и выбирают время в чате, а команда получает данные в привычных инструментах.</p>
         <div class="actions">
-          <a class="button primary" href="#contact">Обсудить задачу <span aria-hidden="true">→</span></a>
+          <a class="button primary" href="#contact" data-telegram>Обсудить в Telegram <span aria-hidden="true">→</span></a>
           <a class="button outline" href="#demo">Посмотреть демо <span aria-hidden="true">↓</span></a>
         </div>
+        <p class="hero-price">Telegram-боты <strong>от 5 000 ₽</strong></p>
       </div>
       <div class="workflow" role="group" aria-labelledby="workflow-title">
         <div class="workflow-top"><span aria-hidden="true"><i></i><i></i><i></i></span><span id="workflow-title">Сценарий заявки</span><span aria-hidden="true">✦</span></div>
@@ -50,23 +55,36 @@
       </div>
     </section>
 
-    <section class="section wrap" aria-labelledby="problems-title">
-      <p class="eyebrow">ЗАДАЧИ БИЗНЕСА</p>
-      <h2 id="problems-title">Где команда теряет время</h2>
-      <div class="grid three">
-        <article class="card"><span class="icon" aria-hidden="true">↓</span><h3>Заявки теряются в чатах</h3><p>Бот собирает обращения по одному сценарию и передаёт их ответственному сотруднику.</p></article>
-        <article class="card"><span class="icon" aria-hidden="true">◷</span><h3>Запись занимает весь день</h3><p>Клиенты сами выбирают услугу и время. Команда видит детали записи в привычном инструменте.</p></article>
-        <article class="card"><span class="icon" aria-hidden="true">≡</span><h3>Данные переносят вручную</h3><p>Интеграции передают данные между ботом, таблицами и CRM без повторного ввода.</p></article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="services">
-      <p class="eyebrow">УСЛУГИ</p>
-      <h2>Что автоматизируем</h2>
-      <div class="service-list">
-        <article><span aria-hidden="true">→</span><h3>Telegram-боты</h3><p>Запись, ответы на частые вопросы, сбор заявок и передача диалога сотруднику.</p></article>
-        <article><span aria-hidden="true">↔</span><h3>Интеграции</h3><p>Связываем ботов, CRM, таблицы и календари. Подбираем связки под ваши инструменты.</p></article>
-        <article><span aria-hidden="true">✦</span><h3>Автоматизация процессов</h3><p>Настраиваем напоминания, уведомления и маршрутизацию заявок по правилам бизнеса.</p></article>
+    <section class="section wrap" id="services" aria-labelledby="services-title">
+      <h2 id="services-title">Услуги студии</h2>
+      <div class="grid three products">
+        <article class="card">
+          <span class="icon" aria-hidden="true">→</span>
+          <h3>Telegram-бот для заявок</h3>
+          <p>Уточняет запрос клиента и передаёт заявку ответственному сотруднику в Telegram.</p>
+          <div class="product-action">
+            <p class="price"><small>от</small> 5 000 ₽</p>
+            <a class="button outline" href="#contact" data-telegram="Telegram-бот для заявок">Обсудить сбор заявок <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">◷</span>
+          <h3>Бот для записи клиентов</h3>
+          <p>Предлагает услугу, дату и время и передаёт детали записи в календарь или таблицу.</p>
+          <div class="product-action">
+            <p class="price"><small>от</small> 10 000 ₽</p>
+            <a class="button outline" href="#contact" data-telegram="Бот для записи клиентов">Обсудить бота для записи <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="icon" aria-hidden="true">✦</span>
+          <h3>Комплексная автоматизация</h3>
+          <p>Связываем ботов, CRM, календари и таблицы. Настраиваем уведомления и передачу задач по вашим правилам.</p>
+          <div class="product-action">
+            <p class="price"><small>от</small> 20 000 ₽</p>
+            <a class="button outline" href="#contact" data-telegram="Комплексная автоматизация">Обсудить интеграции <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -91,12 +109,22 @@
       </div>
     </section>
 
+    <section class="section wrap" id="benefits" aria-labelledby="benefits-title">
+      <h2 id="benefits-title">Что меняется в работе команды</h2>
+      <div class="service-list">
+        <article><span aria-hidden="true">✓</span><h3>Обращения в одном месте</h3><p>Сотрудник сразу видит, кто обратился и с какой задачей.</p></article>
+        <article><span aria-hidden="true">◷</span><h3>Меньше переписки о времени</h3><p>Клиент выбирает свободное время в боте. Команда видит запись в привычном инструменте.</p></article>
+        <article><span aria-hidden="true">↔</span><h3>Данные вводятся один раз</h3><p>Связанные инструменты получают данные из заявки. Команде не нужно переносить их вручную.</p></article>
+      </div>
+    </section>
+
     <section class="section wrap" id="pricing">
       <p class="eyebrow">ТАРИФЫ</p>
       <h2>Выберите масштаб задачи</h2>
+      <p class="lead">Окончательная стоимость зависит от сценариев и интеграций. Согласуем её до начала работ.</p>
       <div class="grid three pricing">
-        <article class="card"><h3>START</h3><p class="price">5 000 ₽</p><p>Простой бот для одной задачи.</p><ul><li>Один сценарий</li><li>Меню и ответы на вопросы</li><li>Передача заявки в Telegram</li></ul><a class="button outline" href="#contact" data-plan="START">Обсудить START <span aria-hidden="true">→</span></a></article>
-        <article class="card featured"><h3>BUSINESS</h3><p class="price">10 000 ₽</p><p>Бот для записи или обработки заявок.</p><ul><li>Несколько сценариев</li><li>Запись или квалификация заявок</li><li>Базовая интеграция</li></ul><a class="button primary" href="#contact" data-plan="BUSINESS">Обсудить BUSINESS <span aria-hidden="true">→</span></a></article>
+        <article class="card"><h3>START</h3><p class="price"><small>от</small> 5 000 ₽</p><p>Простой бот для одной задачи.</p><ul><li>Один сценарий</li><li>Меню и ответы на вопросы</li><li>Передача заявки в Telegram</li></ul><a class="button outline" href="#contact" data-plan="START">Обсудить START <span aria-hidden="true">→</span></a></article>
+        <article class="card featured"><h3>BUSINESS</h3><p class="price"><small>от</small> 10 000 ₽</p><p>Бот для записи или обработки заявок.</p><ul><li>Несколько сценариев</li><li>Запись или квалификация заявок</li><li>Базовая интеграция</li></ul><a class="button primary" href="#contact" data-plan="BUSINESS">Обсудить BUSINESS <span aria-hidden="true">→</span></a></article>
         <article class="card"><h3>CUSTOM</h3><p class="price"><small>от</small> 20 000 ₽</p><p>Решение под ваш процесс.</p><ul><li>Индивидуальные сценарии</li><li>Несколько интеграций</li><li>Согласование объёма и сроков</li></ul><a class="button outline" href="#contact" data-plan="CUSTOM">Обсудить CUSTOM <span aria-hidden="true">→</span></a></article>
       </div>
     </section>
@@ -126,18 +154,21 @@
       <div class="contact">
         <p class="eyebrow">КОНТАКТЫ</p>
         <h2>Обсудим вашу задачу?</h2>
-        <p class="lead">Опишите задачу в нескольких предложениях. Начните с короткого брифа.</p>
+        <p class="lead">Напишите в Telegram, какой процесс хотите автоматизировать и какими инструментами уже пользуетесь. При желании заполните короткий бриф.</p>
         <div id="contact-links" class="actions"></div>
+        <noscript><p><a class="button primary" href="https://t.me/nexora_digitalops">Связаться с NEXORA в Telegram</a></p></noscript>
         <p id="contacts-pending" class="muted" hidden>Контакты студии пока не опубликованы. Бриф можно сохранить для будущего обсуждения.</p>
         <details class="brief" id="brief">
           <summary>Открыть шаблон брифа</summary>
-          <label for="brief-text">Текст брифа можно редактировать</label>
+          <label for="brief-text">Коротко опишите задачу. Бриф можно отправить из чата Telegram.</label>
           <textarea id="brief-text" rows="6">Сфера бизнеса:
 Как сейчас работает процесс:
 Что хочется автоматизировать:
 Какие инструменты уже используем:
 Желаемый срок:</textarea>
-          <button class="button outline" id="copy-brief" type="button" hidden>Скопировать бриф</button>
+          <div class="actions" id="brief-actions">
+            <button class="button outline" id="copy-brief" type="button" hidden>Скопировать бриф</button>
+          </div>
           <p class="copy-status" role="status" id="copy-status"></p>
         </details>
       </div>

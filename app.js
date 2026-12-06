@@ -94,6 +94,12 @@ const contactLinks = document.querySelector('#contact-links');
 const telegram = typeof contacts.telegram === 'string' ? contacts.telegram.trim().replace(/^@/, '') : '';
 const email = typeof contacts.email === 'string' ? contacts.email.trim() : '';
 
+function telegramUrl(text) {
+  const url = new URL(`https://t.me/${telegram}`);
+  if (text) url.searchParams.set('text', text);
+  return url.href;
+}
+
 function addContact(label, url) {
   const link = document.createElement('a');
   link.href = url;
@@ -103,7 +109,23 @@ function addContact(label, url) {
 }
 
 if (/^[a-zA-Z0-9_]{5,32}$/.test(telegram)) {
-  addContact('Связаться с NEXORA в Telegram', `https://t.me/${telegram}`);
+  addContact('Связаться с NEXORA в Telegram', telegramUrl());
+  for (const link of document.querySelectorAll('[data-telegram]')) {
+    const product = link.dataset.telegram;
+    const draft = product ? `Здравствуйте! Хочу обсудить услугу «${product}».` : '';
+    link.href = telegramUrl(draft);
+  }
+
+  const briefLink = document.createElement('a');
+  briefLink.className = 'button primary';
+  briefLink.textContent = 'Открыть бриф в Telegram';
+  const updateBriefLink = () => {
+    const draft = briefText.value.trim();
+    briefLink.href = telegramUrl(draft ? `Здравствуйте! Хочу обсудить проект с NEXORA.\n\n${draft}` : '');
+  };
+  document.querySelector('#brief-actions').prepend(briefLink);
+  briefText.addEventListener('input', updateBriefLink);
+  updateBriefLink();
 }
 if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
   const encodedEmail = encodeURIComponent(email).replace('%40', '@');
@@ -116,7 +138,7 @@ for (const link of planLinks) {
     const currentText = briefText.value.replace(/^Тариф: (START|BUSINESS|CUSTOM)\n\n/, '');
     briefText.value = `Тариф: ${link.dataset.plan}\n\n${currentText || initialBrief}`;
     brief.open = true;
-    copyStatus.textContent = '';
+    briefText.dispatchEvent(new Event('input'));
   });
 }
 
