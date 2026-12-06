@@ -176,6 +176,75 @@
           </ul>
         </div>
       </article>
+      <article class="card case-card" data-case aria-labelledby="auto-title">
+        <div class="case-copy">
+          <p class="eyebrow">АВТОМАТИЗАЦИЯ АВТОСЕРВИСА</p>
+          <h3 id="auto-title">NEXORA Auto</h3>
+          <p class="case-status"><span class="signal" aria-hidden="true"></span>Демонстрационный проект</p>
+          <p class="case-intro">Запись на обслуживание, клиентский кабинет ремонта и панель для мастера. Автовладелец видит статус и согласовывает дополнительные работы.</p>
+          <div class="actions case-actions">
+            <a class="button primary" href="demos/nexora-auto/" target="_blank" rel="noopener">Попробовать демо <span class="case-arrow" aria-hidden="true"></span></a>
+            <button class="button outline case-disclosure" type="button" aria-expanded="false" aria-controls="auto-details" data-case-details hidden>Подробнее о проекте <span aria-hidden="true">↓</span></button>
+            <a class="case-contact" href="https://t.me/nexora_digitalops?direct" target="_blank" rel="noopener" data-case-contact>Хочу такую систему <span class="case-arrow" aria-hidden="true"></span></a>
+          </div>
+          <p class="case-note" role="status" data-case-copy-status></p>
+          <label class="case-draft" hidden data-case-draft>Текст для заявки в Telegram
+            <textarea rows="3" readonly>Здравствуйте! Хочу обсудить систему наподобие NEXORA Auto для моего автосервиса. Как начать?</textarea>
+          </label>
+        </div>
+        <div class="case-preview" data-case-gallery aria-label="Скриншоты интерфейса NEXORA Auto">
+          <figure class="case-screen">
+            <a href="assets/cases/nexora-auto/website.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот: Сайт">
+              <img src="assets/cases/nexora-auto/website.jpg" width="1440" height="1000" alt="Главная страница с иллюстрацией автомобиля и кнопкой записи" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="sr-only">Сайт</figcaption>
+          </figure>
+          <figure class="case-screen" hidden>
+            <a href="assets/cases/nexora-auto/booking.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот: Запись">
+              <img src="assets/cases/nexora-auto/booking.jpg" width="1440" height="1000" alt="Первый шаг записи на обслуживание с выбором марки" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="sr-only">Запись</figcaption>
+          </figure>
+          <figure class="case-screen" hidden>
+            <a href="assets/cases/nexora-auto/tracking.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот: Статус">
+              <img src="assets/cases/nexora-auto/tracking.jpg" width="1440" height="1000" alt="Клиентский кабинет с историей ремонта и предложением дополнительных работ" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="sr-only">Статус</figcaption>
+          </figure>
+          <figure class="case-screen" hidden>
+            <a href="assets/cases/nexora-auto/kanban.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот: Kanban">
+              <img src="assets/cases/nexora-auto/kanban.jpg" width="1440" height="1000" alt="Панель с Kanban-доской и карточкой автомобиля" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="sr-only">Kanban</figcaption>
+          </figure>
+          <figure class="case-screen" hidden>
+            <a href="assets/cases/nexora-auto/telegram.jpg" target="_blank" rel="noopener" aria-label="Открыть скриншот: Telegram">
+              <img src="assets/cases/nexora-auto/telegram.jpg" width="1440" height="1000" alt="Симулятор Telegram со списком синтетических заявок" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="sr-only">Telegram</figcaption>
+          </figure>
+          <div class="case-picker" role="group" aria-label="Выбрать скриншот" hidden>
+            <button type="button" aria-pressed="true" data-case-screen="0">Сайт</button>
+            <button type="button" aria-pressed="false" data-case-screen="1">Запись</button>
+            <button type="button" aria-pressed="false" data-case-screen="2">Статус</button>
+            <button type="button" aria-pressed="false" data-case-screen="3">Kanban</button>
+            <button type="button" aria-pressed="false" data-case-screen="4">Telegram</button>
+          </div>
+        </div>
+        <div class="case-details" id="auto-details">
+          <div>
+            <h4>От записи до выдачи автомобиля</h4>
+            <p>Клиент выбирает услугу, получает предварительную оценку и оставляет заявку. Мастер подтверждает запись, фиксирует этапы и отправляет смету дополнительных работ.</p>
+            <p>Публичная версия использует синтетические заявки и симулятор Telegram. Состояние сохраняется в браузере.</p>
+          </div>
+          <ul class="case-capabilities">
+            <li>Запись в семь шагов и калькулятор</li>
+            <li>Клиентское отслеживание и согласование</li>
+            <li>Kanban, история и CSV</li>
+            <li>Сайт и Telegram-бот с общей базой в рабочем режиме</li>
+          </ul>
+        </div>
+      </article>
       <section class="case-reviews" aria-labelledby="reviews-title">
         <h3 id="reviews-title">Отзывы клиентов</h3>
         <p>Пока нет опубликованных отзывов.</p>
