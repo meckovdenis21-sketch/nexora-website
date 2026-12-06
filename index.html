@@ -15,6 +15,7 @@
   <script src="app.js" defer></script>
 </head>
 <body>
+  <div class="scroll-meter" aria-hidden="true"><span></span></div>
   <a class="skip" href="#main">К содержанию</a>
   <header class="site-header">
     <div class="wrap header-inner">
@@ -27,6 +28,7 @@
   </header>
   <main id="main">
     <section class="hero wrap" id="top">
+      <div class="hero-light" aria-hidden="true"></div>
       <div class="hero-copy">
         <p class="eyebrow"><span class="signal"></span> BUSINESS AUTOMATION STUDIO</p>
         <h1>Меньше рутины.<br><em>Больше бизнеса.</em></h1>
@@ -36,14 +38,14 @@
           <a class="button outline" href="#demo">Посмотреть демо <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="workflow" role="img" aria-label="Схема автоматизации. Клиент отправляет заявку, бот уточняет детали, затем заявка поступает в CRM.">
-        <div class="workflow-top"><span><i></i><i></i><i></i></span><span>Сценарий заявки</span><span>✦</span></div>
-        <div class="workflow-body" aria-hidden="true">
-          <div class="node"><b>→</b><div>Новая заявка<small>Клиент пишет в Telegram</small></div></div>
-          <div class="wire"></div>
-          <div class="node active"><b>✦</b><div>Бот уточняет детали<small>Услуга, дата и время</small></div></div>
-          <div class="wire"></div>
-          <div class="node"><b>✓</b><div>Запись в CRM<small>Команда получает уведомление</small></div></div>
+      <div class="workflow" role="group" aria-labelledby="workflow-title">
+        <div class="workflow-top"><span aria-hidden="true"><i></i><i></i><i></i></span><span id="workflow-title">Сценарий заявки</span><span aria-hidden="true">✦</span></div>
+        <div class="workflow-body">
+          <button type="button" class="node" aria-pressed="false" disabled><b aria-hidden="true">→</b><span>Новая заявка<small>Клиент пишет в Telegram</small></span></button>
+          <div class="wire" aria-hidden="true"><span></span></div>
+          <button type="button" class="node" aria-pressed="true" disabled><b aria-hidden="true">✦</b><span>Бот уточняет детали<small>Услуга, дата и время</small></span></button>
+          <div class="wire" aria-hidden="true"><span></span></div>
+          <button type="button" class="node" aria-pressed="false" disabled><b aria-hidden="true">✓</b><span>Запись в CRM<small>Команда получает уведомление</small></span></button>
         </div>
       </div>
     </section>
@@ -79,6 +81,7 @@
         <div class="chat" aria-label="Интерактивное демо бота">
           <div class="chat-header"><span class="avatar" aria-hidden="true">☾</span><div><strong>Лунный Ирис</strong><small>Демо Telegram-бота</small></div></div>
           <div class="chat-body">
+            <div class="bubble user-bubble" id="user-message" hidden></div>
             <div class="bubble" id="bot-message" aria-live="polite">Здравствуйте! Я помогу выбрать услугу и время визита. Начнём?</div>
             <div class="chat-options" id="bot-options"></div>
             <noscript><p>Для интерактивной записи включите JavaScript.</p></noscript>
