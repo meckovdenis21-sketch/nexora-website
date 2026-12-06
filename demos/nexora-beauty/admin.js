@@ -178,5 +178,6 @@ export async function adminPanel(host, db, initial, run, refreshSite) {
         }) : button('Выйти', () => run(async () => { await db.logout(); showLogin(); })))
     );
   }
-  await load();
+  if (db.demo || db.hasSession()) await load();
+  else showLogin();
 }

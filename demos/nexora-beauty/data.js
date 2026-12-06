@@ -169,6 +169,7 @@ function serverData(initial) {
   }
   return {
     demo: false,
+    hasSession: () => Boolean(token),
     catalog: async () => {
       const result = first || await request('catalog');
       first = null;
