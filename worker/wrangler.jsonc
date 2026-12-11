@@ -1,0 +1,10 @@
+{
+  "name": "nexora-leads",
+  "main": "leads.mjs",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "keep_vars": true,
+  "vars": {
+    "LEADS_MODE": "test"
+  }
+}
