@@ -136,11 +136,11 @@ const pricingPanel = document.querySelector('#pricing');
 
 function setPricingExpanded(expanded) {
   pricingToggle.setAttribute('aria-expanded', String(expanded));
-  pricingPanel.inert = !expanded;
+  pricingPanel.toggleAttribute('inert', !expanded);
 }
 
 pricingToggle.addEventListener('click', () => {
-  const expanded = pricingPanel.inert;
+  const expanded = pricingPanel.hasAttribute('inert');
   setPricingExpanded(expanded);
   if (!expanded && location.hash === '#pricing') {
     history.replaceState(history.state, '', '#services');
