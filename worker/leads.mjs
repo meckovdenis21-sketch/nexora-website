@@ -59,7 +59,7 @@ async function upstream(url, body, failureCode) {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-      redirect: 'error',
+      redirect: 'manual',
       signal
     });
     status = response.status;
