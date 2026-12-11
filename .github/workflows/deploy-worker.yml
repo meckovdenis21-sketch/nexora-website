@@ -25,8 +25,8 @@ jobs:
       - name: Check out the reviewed Worker revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          # Commit in PR #11 with the Worker, tests and test-mode configuration.
-          ref: a82cc22b7863d7f252a4325bf8d963a9d9d2d19b
+          # Reviewed test-mode Worker revision with Siteverify redirect handling.
+          ref: c61d02e323bb5fe0b5c5312ce62e99e2e2019bf1
           persist-credentials: false
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
