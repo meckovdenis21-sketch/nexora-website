@@ -158,10 +158,25 @@ form.addEventListener('submit', async event => {
       signal: AbortSignal.timeout(20000)
     });
     const result = await response.json();
-    if (!response.ok || result?.ok !== true) throw new Error('Rejected');
+    if (!response.ok || result?.ok !== true) {
+      const guidance = {
+        challenge_required: 'Пройдите проверку от спама и повторите отправку.',
+        challenge_rejected: 'Проверка от спама не подтверждена. Повторите проверку.',
+        challenge_unavailable: 'Сервис проверки от спама недоступен. Попробуйте позже.',
+        delivery_unconfirmed: 'Telegram не подтвердил доставку. Если заявка срочная, напишите нам в Telegram.',
+        unconfigured: 'Приём заявок временно недоступен. Напишите нам в Telegram.',
+        mode_mismatch: 'Обновите страницу и откройте форму ещё раз.'
+      };
+      const message = Object.hasOwn(guidance, result?.code) ? guidance[result.code] : '';
+      if (!message) throw new Error('Rejected');
+      status.textContent = message;
+      return;
+    }
     sent = true;
     form.hidden = true;
-    status.textContent = 'Спасибо! Ваша заявка принята. Мы свяжемся с вами в ближайшее время';
+    status.textContent = live
+      ? 'Спасибо! Ваша заявка принята. Мы свяжемся с вами в ближайшее время'
+      : 'Telegram подтвердил приём тестовой заявки.';
     status.focus();
   } catch {
     status.textContent = 'Не удалось подтвердить отправку. Проверьте соединение или свяжитесь с нами в Telegram.';
