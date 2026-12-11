@@ -91,7 +91,6 @@ startDemo(false);
 
 const contacts = window.NEXORA_CONTACTS || {};
 const contactLinks = document.querySelector('#contact-links');
-const telegram = typeof contacts.telegram === 'string' ? contacts.telegram.trim().replace(/^@/, '') : '';
 const email = typeof contacts.email === 'string' ? contacts.email.trim() : '';
 
 function addContact(label, url) {
@@ -102,19 +101,6 @@ function addContact(label, url) {
   contactLinks.append(link);
 }
 
-if (/^[a-zA-Z0-9_]{5,32}$/.test(telegram)) {
-  const directUrl = `https://t.me/${telegram}?direct`;
-  addContact('Связаться с NEXORA в Telegram', directUrl);
-  for (const link of document.querySelectorAll('[data-telegram]')) {
-    link.href = directUrl;
-  }
-
-  const briefLink = document.createElement('a');
-  briefLink.className = 'button primary';
-  briefLink.href = directUrl;
-  briefLink.textContent = 'Открыть диалог в Telegram';
-  document.querySelector('#brief-actions').append(briefLink);
-}
 if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
   const encodedEmail = encodeURIComponent(email).replace('%40', '@');
   addContact('Написать на email →', `mailto:${encodedEmail}?subject=NEXORA%20%E2%80%94%20%D0%B1%D1%80%D0%B8%D1%84`);
@@ -161,7 +147,7 @@ copyButton.hidden = false;
 copyButton.addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(briefText.value);
-    copyStatus.textContent = 'Бриф скопирован. Вставьте его в сообщении в Telegram.';
+    copyStatus.textContent = 'Бриф скопирован.';
   } catch {
     briefText.focus();
     briefText.select();
@@ -291,23 +277,5 @@ for (const project of document.querySelectorAll('[data-case]')) {
     detail.hidden = !detail.hidden;
     disclosure.setAttribute('aria-expanded', !detail.hidden);
     if (!detail.hidden) selectScreen(1);
-  });
-
-  const inquiry = project.querySelector('[data-case-contact]');
-  const draft = project.querySelector('[data-case-draft]');
-  const draftText = draft.querySelector('textarea');
-  const status = project.querySelector('[data-case-copy-status]');
-  if (/^[a-zA-Z0-9_]{5,32}$/.test(telegram)) {
-    inquiry.href = `https://t.me/${telegram}?direct&text=${encodeURIComponent(draftText.value)}`;
-  }
-  inquiry.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(draftText.value);
-      draft.hidden = true;
-      status.textContent = 'Текст скопирован. Вставьте его в сообщении в Telegram.';
-    } catch {
-      draft.hidden = false;
-      status.textContent = 'Скопируйте подготовленный текст и вставьте его в сообщении в Telegram.';
-    }
   });
 }
