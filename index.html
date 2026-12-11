@@ -25,7 +25,7 @@
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="NEXORA — на главную"><span class="mark" aria-hidden="true">✦</span>NEXORA</a>
       <nav aria-label="Основная навигация">
-        <a href="#services">Услуги</a><a href="#demo">Демо</a><a href="#cases">Кейсы и отзывы</a><a href="#pricing">Тарифы</a>
+        <a href="#cases">Портфолио</a><a href="#services">Услуги</a><a href="#demo">Демо</a><a href="#contact">Контакты</a>
       </nav>
       <a class="button small outline" href="#contact" data-telegram>Написать в Telegram <span aria-hidden="true">→</span></a>
     </div>
@@ -58,40 +58,65 @@
     <section class="section wrap" id="services" aria-labelledby="services-title">
       <h2 id="services-title">Услуги студии</h2>
       <div class="grid products">
-        <article class="card">
-          <span class="icon" aria-hidden="true">→</span>
-          <h3>Telegram-бот для заявок</h3>
-          <p>Уточняет запрос клиента и передаёт заявку ответственному сотруднику в Telegram.</p>
-          <div class="product-action">
-            <p class="price"><small>от</small> 5 000 ₽</p>
-            <a class="button outline" href="#contact" data-plan="START">Обсудить сбор заявок <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="card">
-          <span class="icon" aria-hidden="true">◷</span>
-          <h3>Бот для записи клиентов</h3>
-          <p>Предлагает услугу, дату и время и передаёт детали записи в календарь или таблицу.</p>
-          <div class="product-action">
-            <p class="price"><small>от</small> 10 000 ₽</p>
-            <a class="button outline" href="#contact" data-plan="BUSINESS">Обсудить бота для записи <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
-        <article class="card">
+        <article class="card product-landing">
           <span class="icon" aria-hidden="true">▤</span>
           <h3>Разработка лендингов</h3>
           <p>Создадим одностраничный сайт для вашей услуги или продукта с адаптацией под телефон и кнопкой для заявок.</p>
           <div class="product-action">
-            <p class="price">15 000 ₽</p>
+            <p class="price"><small>от</small> 15 000 ₽</p>
             <a class="button outline" href="#contact" data-service="Лендинг">Обсудить лендинг <span aria-hidden="true">→</span></a>
           </div>
         </article>
-        <article class="card">
+        <article class="card product-bots">
+          <span class="icon" aria-hidden="true">→</span>
+          <div class="product-heading">
+            <h3>Telegram-боты</h3>
+            <button type="button" class="pricing-toggle" aria-expanded="false" aria-controls="pricing">
+              Тарифы
+              <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <p>Разрабатываем ботов, которые собирают заявки, отвечают на вопросы и записывают клиентов.</p>
+          <div class="product-action">
+            <p class="price"><small>от</small> 5 000 ₽</p>
+            <a class="button outline" href="#contact" data-service="Telegram-бот">Обсудить бота <span aria-hidden="true">→</span></a>
+          </div>
+        </article>
+        <div class="pricing-panel" id="pricing" role="region" aria-labelledby="pricing-title" tabindex="-1" inert>
+          <div class="pricing-clip">
+            <div class="pricing-content">
+              <h3 id="pricing-title">Тарифы на разработку Telegram-ботов</h3>
+              <p>Цены указаны за разовую разработку.</p>
+              <div class="grid three pricing">
+                <article class="card">
+                  <h4>START</h4>
+                  <p class="price"><small>от</small> 5 000 ₽</p>
+                  <ul><li>Один основной сценарий.</li><li>Меню и ответы на вопросы.</li><li>Сбор заявок.</li><li>Уведомления.</li></ul>
+                  <a class="button outline" href="#contact" data-plan="START">Обсудить START <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="card featured">
+                  <h4>BUSINESS</h4>
+                  <p class="price"><small>от</small> 10 000 ₽</p>
+                  <ul><li>Несколько сценариев.</li><li>Онлайн-запись.</li><li>Обработка заявок.</li><li>Базовые интеграции.</li></ul>
+                  <a class="button primary" href="#contact" data-plan="BUSINESS">Обсудить BUSINESS <span aria-hidden="true">→</span></a>
+                </article>
+                <article class="card">
+                  <h4>CUSTOM</h4>
+                  <p class="price"><small>от</small> 20 000 ₽</p>
+                  <ul><li>Индивидуальные сценарии.</li><li>Сложная бизнес-логика.</li><li>Интеграции.</li><li>Работа с базами данных при необходимости.</li></ul>
+                  <a class="button outline" href="#contact" data-plan="CUSTOM">Обсудить CUSTOM <span aria-hidden="true">→</span></a>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+        <article class="card product-automation">
           <span class="icon" aria-hidden="true">✦</span>
-          <h3>Комплексная автоматизация</h3>
+          <h3>Автоматизация бизнеса</h3>
           <p>Связываем ботов, CRM, календари и таблицы. Настраиваем уведомления и передачу задач по вашим правилам.</p>
           <div class="product-action">
-            <p class="price"><small>от</small> 20 000 ₽</p>
-            <a class="button outline" href="#contact" data-plan="CUSTOM">Обсудить интеграции <span aria-hidden="true">→</span></a>
+            <p class="product-quote">Индивидуальный расчёт</p>
+            <a class="button outline" href="#contact" data-service="Автоматизация бизнеса">Обсудить автоматизацию <span aria-hidden="true">→</span></a>
           </div>
         </article>
       </div>
@@ -320,17 +345,6 @@
         <article><span aria-hidden="true">✓</span><h3>Обращения в одном месте</h3><p>Сотрудник сразу видит, кто обратился и с какой задачей.</p></article>
         <article><span aria-hidden="true">◷</span><h3>Меньше переписки о времени</h3><p>Клиент выбирает свободное время в боте. Команда видит запись в привычном инструменте.</p></article>
         <article><span aria-hidden="true">↔</span><h3>Данные вводятся один раз</h3><p>Связанные инструменты получают данные из заявки. Команде не нужно переносить их вручную.</p></article>
-      </div>
-    </section>
-
-    <section class="section wrap" id="pricing">
-      <p class="eyebrow">ТАРИФЫ</p>
-      <h2>Выберите масштаб задачи</h2>
-      <p class="lead">Окончательная стоимость зависит от сценариев и интеграций. Согласуем её до начала работ.</p>
-      <div class="grid three pricing">
-        <article class="card"><h3>START</h3><p class="price"><small>от</small> 5 000 ₽</p><p>Простой бот для одной задачи.</p><ul><li>Один сценарий</li><li>Меню и ответы на вопросы</li><li>Передача заявки в Telegram</li></ul><a class="button outline" href="#contact" data-plan="START">Обсудить START <span aria-hidden="true">→</span></a></article>
-        <article class="card featured"><h3>BUSINESS</h3><p class="price"><small>от</small> 10 000 ₽</p><p>Бот для записи или обработки заявок.</p><ul><li>Несколько сценариев</li><li>Запись или квалификация заявок</li><li>Базовая интеграция</li></ul><a class="button primary" href="#contact" data-plan="BUSINESS">Обсудить BUSINESS <span aria-hidden="true">→</span></a></article>
-        <article class="card"><h3>CUSTOM</h3><p class="price"><small>от</small> 20 000 ₽</p><p>Решение под ваш процесс.</p><ul><li>Индивидуальные сценарии</li><li>Несколько интеграций</li><li>Согласование объёма и сроков</li></ul><a class="button outline" href="#contact" data-plan="CUSTOM">Обсудить CUSTOM <span aria-hidden="true">→</span></a></article>
       </div>
     </section>
 

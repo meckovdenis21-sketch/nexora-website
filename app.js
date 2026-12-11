@@ -123,13 +123,39 @@ document.querySelector('#contacts-pending').hidden = contactLinks.childElementCo
 
 for (const link of briefLinks) {
   link.addEventListener('click', () => {
-    const currentText = briefText.value.replace(/^(?:Тариф: (?:START|BUSINESS|CUSTOM)|Услуга: Лендинг)\n\n/, '');
+    const currentText = briefText.value.replace(/^(?:Тариф: (?:START|BUSINESS|CUSTOM)|Услуга: (?:Лендинг|Telegram-бот|Автоматизация бизнеса))\n\n/, '');
     const selection = link.dataset.service ? `Услуга: ${link.dataset.service}` : `Тариф: ${link.dataset.plan}`;
     briefText.value = `${selection}\n\n${currentText || initialBrief}`;
     brief.open = true;
     copyStatus.textContent = '';
   });
 }
+
+const pricingToggle = document.querySelector('.pricing-toggle');
+const pricingPanel = document.querySelector('#pricing');
+
+function setPricingExpanded(expanded) {
+  pricingToggle.setAttribute('aria-expanded', String(expanded));
+  pricingPanel.inert = !expanded;
+}
+
+pricingToggle.addEventListener('click', () => {
+  const expanded = pricingPanel.inert;
+  setPricingExpanded(expanded);
+  if (!expanded && location.hash === '#pricing') {
+    history.replaceState(history.state, '', '#services');
+  }
+});
+
+function openPricingFromHash() {
+  if (location.hash !== '#pricing') return;
+  setPricingExpanded(true);
+  pricingPanel.focus({ preventScroll: true });
+  pricingPanel.scrollIntoView();
+}
+
+window.addEventListener('hashchange', openPricingFromHash);
+openPricingFromHash();
 
 copyButton.hidden = false;
 copyButton.addEventListener('click', async () => {
@@ -236,7 +262,7 @@ const reveal = new IntersectionObserver((entries) => {
 }, { threshold: 0.15 });
 
 for (const element of document.querySelectorAll('.section h2, .card, .service-list article, .demo, .steps li, .faq details, .case-card, .contact')) {
-  if (element.matches('.demo h2, .contact h2')) continue;
+  if (element.matches('.demo h2, .contact h2, .pricing .card')) continue;
   reveal.observe(element);
 }
 
