@@ -1,0 +1,340 @@
+{
+  "id": "NexoraStockSync01",
+  "name": "NEXORA StockSync — тестовый склад",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "edbe808f-553b-51ea-aa23-e808ca511829",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Допустимые значения fault: null, 'wb', 'ozon'. HTTP-вызовы в этом наборе заменены адаптером.\nconst fault = null;\nconst file = 'UEsDBBQAAAAIAFWii11Gx01IlQAAAM0AAAAQAAAAZG9jUHJvcHMvYXBwLnhtbE3PTQvCMAwG4L9SdreZih6kDkQ9ip68zy51hbYpbYT67+0EP255ecgboi6JIia2mEXxLuRtMzLHDUDWI/o+y8qhiqHke64x3YGMsRoPpB8eA8OibdeAhTEMOMzit7Dp1C5GZ3XPlkJ3sjpRJsPiWDQ6sScfq9wcChDneiU+ixNLOZcrBf+LU8sVU57mym/8ZAW/B7oXUEsDBBQAAAAIAFWii10NHR+87gAAACsCAAARAAAAZG9jUHJvcHMvY29yZS54bWzNksFOwzAMhl8F5d66yWBCUZcLiBNISEwCcYscb4to2igxavf2tGXrhOABOMb+8/mz5Bqjxi7Rc+oiJfaUr4bQtFlj3IgDc9QAGQ8UbC7HRDs2d10Klsdn2kO0+GH3BKqq1hCIrbNsYQIWcSEKUzvUmMhyl054hws+fqZmhjkEaihQyxlkKUGYaWI8Dk0NF8AEY0ohfxfILcS5+id27oA4JYfsl1Tf92W/mnPjDhLenh5f5nUL32a2LdL4K3vNx0gbcZ78urq73z4Ioyq1LqQqpNzKGy1v9bV6n1x/+F2EQ+f8zv9j47OgqeHXXZgvUEsDBBQAAAAIAFWii12ZXJwjEAYAAJwnAAATAAAAeGwvdGhlbWUvdGhlbWUxLnhtbO1aW3PaOBR+76/QeGf2bQvGNoG2tBNzaXbbtJmE7U4fhRFYjWx5ZJGEf79HNhDLlg3tkk26mzwELOn7zkVH5+g4efPuLmLohoiU8nhg2S/b1ru3L97gVzIkEUEwGaev8MAKpUxetVppAMM4fckTEsPcgosIS3gUy9Zc4FsaLyPW6rTb3VaEaWyhGEdkYH1eLGhA0FRRWm9fILTlHzP4FctUjWWjARNXQSa5iLTy+WzF/NrePmXP6TodMoFuMBtYIH/Ob6fkTlqI4VTCxMBqZz9Wa8fR0kiAgsl9lAW6Sfaj0xUIMg07Op1YznZ89sTtn4zK2nQ0bRrg4/F4OLbL0otwHATgUbuewp30bL+kQQm0o2nQZNj22q6RpqqNU0/T933f65tonAqNW0/Ta3fd046Jxq3QeA2+8U+Hw66JxqvQdOtpJif9rmuk6RZoQkbj63oSFbXlQNMgAFhwdtbM0gOWXin6dZQa2R273UFc8FjuOYkR/sbFBNZp0hmWNEZynZAFDgA3xNFMUHyvQbaK4MKS0lyQ1s8ptVAaCJrIgfVHgiHF3K/99Ze7yaQzep19Os5rlH9pqwGn7bubz5P8c+jkn6eT101CznC8LAnx+yNbYYcnbjsTcjocZ0J8z/b2kaUlMs/v+QrrTjxnH1aWsF3Pz+SejHIju932WH32T0duI9epwLMi15RGJEWfyC265BE4tUkNMhM/CJ2GmGpQHAKkCTGWoYb4tMasEeATfbe+CMjfjYj3q2+aPVehWEnahPgQRhrinHPmc9Fs+welRtH2Vbzco5dYFQGXGN80qjUsxdZ4lcDxrZw8HRMSzZQLBkGGlyQmEqk5fk1IE/4rpdr+nNNA8JQvJPpKkY9psyOndCbN6DMawUavG3WHaNI8ev4F+Zw1ChyRGx0CZxuzRiGEabvwHq8kjpqtwhErQj5iGTYacrUWgbZxqYRgWhLG0XhO0rQR/FmsNZM+YMjszZF1ztaRDhGSXjdCPmLOi5ARvx6GOEqa7aJxWAT9nl7DScHogstm/bh+htUzbCyO90fUF0rkDyanP+kyNAejmlkJvYRWap+qhzQ+qB4yCgXxuR4+5Xp4CjeWxrxQroJ7Af/R2jfCq/iCwDl/Ln3Ppe+59D2h0rc3I31nwdOLW95GblvE+64x2tc0LihjV3LNyMdUr5Mp2DmfwOz9aD6e8e362SSEr5pZLSMWkEuBs0EkuPyLyvAqxAnoZFslCctU02U3ihKeQhtu6VP1SpXX5a+5KLg8W+Tpr6F0PizP+Txf57TNCzNDt3JL6raUvrUmOEr0scxwTh7LDDtnPJIdtnegHTX79l125COlMFOXQ7gaQr4Dbbqd3Do4npiRuQrTUpBvw/npxXga4jnZBLl9mFdt59jR0fvnwVGwo+88lh3HiPKiIe6hhpjPw0OHeXtfmGeVxlA0FG1srCQsRrdguNfxLBTgZGAtoAeDr1EC8lJVYDFbxgMrkKJ8TIxF6HDnl1xf49GS49umZbVuryl3GW0iUjnCaZgTZ6vK3mWxwVUdz1Vb8rC+aj20FU7P/lmtyJ8MEU4WCxJIY5QXpkqi8xlTvucrScRVOL9FM7YSlxi84+bHcU5TuBJ2tg8CMrm7Oal6ZTFnpvLfLQwJLFuIWRLiTV3t1eebnK56Inb6l3fBYPL9cMlHD+U751/0XUOufvbd4/pukztITJx5xREBdEUCI5UcBhYXMuRQ7pKQBhMBzZTJRPACgmSmHICY+gu98gy5KRXOrT45f0Usg4ZOXtIlEhSKsAwFIRdy4+/vk2p3jNf6LIFthFQyZNUXykOJwT0zckPYVCXzrtomC4Xb4lTNuxq+JmBLw3punS0n/9te1D20Fz1G86OZ4B6zh3OberjCRaz/WNYe+TLfOXDbOt4DXuYTLEOkfsF9ioqAEativrqvT/klnDu0e/GBIJv81tuk9t3gDHzUq1qlZCsRP0sHfB+SBmOMW/Q0X48UYq2msa3G2jEMeYBY8wyhZjjfh0WaGjPVi6w5jQpvQdVA5T/b1A1o9g00HJEFXjGZtjaj5E4KPNz+7w2wwsSO4e2LvwFQSwMEFAAAAAgAVaKLXS9MHeGqAgAApggAABgAAAB4bC93b3Jrc2hlZXRzL3NoZWV0MS54bWx9lm1vmzAQx78KYtLeUcxjoCFIa9Msa7utatpGe+kml4AKODNOsn772UCQE9m88sPd/873yzkmORL6UWcAzPhXFlU9MTPGdte2Xa8yKHF9RXZQccuG0BIzvqRbu95RwOtGVBa2i1BolzivzDRp9p5ompA9K/IKnqhR78sS088bKMhxYjrmaeM532ZMbNhpssNbWAB73T1RvrL7KOu8hKrOSWVQ2EzMb871LBT+jcNbDsdamhuikndCPsTix3piInEgKGDFRATMhwPcQlGIQPwYf7uYZp9SCOX5KfqsqZ3X8o5ruCXFMl+zbGJGprGGDd4X7Jkc59DVE/QHnGKG04SSo0FFnWmyEhORm/vlleCzYJTv5zwRS+uPfWIznl8s7VXnfqNzr3AJCv9bnT+p5rhaKxRTnYJCDfQAKs2dtgi8AfapUMx0CpbxPBkpLtLYnFsPz+3huZoo86l18/hgIUeFUCf6+sVBoTfmg4MCMaAoaoduFTbDaDQ2xBg3rih22t3WGKGx6ldoU4orcUgdhBL7IBOXrRe2O9kWnNtmss11e+MZK69n5WnKfllYy/mLhVwVK51I1Oo7Jx5N5S2OkdsC9DpIrgwpRq2PJ/PshJF70qsAelKp0SU/b4CfN8BPtrlIzc/v+fkaFPe/eK+9WshT8dOJGn5+W3F06hy51+IWWKyk4UsH9y+qmvoDNPwBGmdBNd0U9DQCTWGLpfX9+Y+FfBUNnUiUGrRtNPJlGl3DxKHcMLH6jgXS+cPLFgkGoAQDUGSbE6mhhD2UUNciD9bvxzcLBSooOlEDBcnXp/s76qAMX5hQ7u3LFgkHaIQDNMKhPxxbeuXEC/4T021e1UYBGy5CVyPOkravYrtgZNd8AbwTxkjZTDP+IQFUOHD7hhB2WohHuf80Sf8DUEsDBBQAAAAIAFWii11886PcUQIAAPYJAAANAAAAeGwvc3R5bGVzLnhtbN1W24rbMBD9FeEPqJOYNXFJ8lBDYKEtC7sPfVViORHo4srykvTrOyM5drOrWSh9q03wzByduRtn0/urEs9nITy7aGX6bXb2vvuc5/3xLDTvP9lOGEBa6zT3oLpT3ndO8KZHklb5arEoc82lyXYbM+i99j072sH4bbbI8t2mtWa2LLNogKNcC/bK1TaruZIHJ8NZrqW6RvMKDUerrGMeUhFIBkv/K8LLqGGWox8tjXVozGOE8OjBqVRqSmCVRcNu03HvhTN7UAInGN9BbJRfrh1kcHL8ulw9ZDMhPCDIwbpGuLs6o2m3UaL1QHDydMant12OoPdWg9BIfrKGhxxujFEAt0eh1DOO6Ed75/vSstjrxwbbzLDUmwgJjWJ0ExX0/6e36Puf3bJOvlr/ZYBqTNB/DtaLJydaeQn6pb2PP4UOidxFn6wMl2ObfcedU7MLdhik8tKM2lk2jTDvagP3nh9gqe/8w/lGtHxQ/mUCt9ksfxONHHQ1nXrCssZTs/wVZ7gsp82EWNI04iKaelTd6RBEBgJEHS8kvEX24UojFCdiaQQxKg6VAcWJLCrO/1TPmqwnYlRu6ySyJjlrkhNZKaQONxUnzangSldaVUVRllRH6zqZQU31rSzxl/ZG5YYMKg5G+rte09OmN+TjPaBm+tGGUJXSm0hVSvcakXTfkFFV6WlTcZBBTYHaHYyfjoM7leYUBU6Vyo16g2mkqigEdzG9o2VJdKfEOz0f6i0piqpKI4ilMygKCsG3kUaoDDAHCimK8B188z3Kb9+pfP6nt/sNUEsDBBQAAAAIAFWii12XirscwAAAABMCAAALAAAAX3JlbHMvLnJlbHOdkrluwzAMQH/F0J4wB9AhiDNl8RYE+QFWog/YEgWKRZ2/r9qlcZALGXk9PBLcHmlA7TiktoupGP0QUmla1bgBSLYlj2nOkUKu1CweNYfSQETbY0OwWiw+QC4ZZre9ZBanc6RXiFzXnaU92y9PQW+ArzpMcUJpSEszDvDN0n8y9/MMNUXlSiOVWxp40+X+duBJ0aEiWBaaRcnToh2lfx3H9pDT6a9jIrR6W+j5cWhUCo7cYyWMcWK0/jWCyQ/sfgBQSwMEFAAAAAgAVaKLXesWiss2AQAAJgIAAA8AAAB4bC93b3JrYm9vay54bWyNUdFuwjAM/JUqH7AWtCENUV6GtiFNGxoT76F1qUUSV44Lg6+f26oa0l72lNzZutxdFmfi457omHx7F2JuapFmnqaxqMHbeEcNBJ1UxN6KQj6ksWGwZawBxLt0mmWz1FsMZrkYtTac3gISKAQpKNkRO4Rz/J13MDlhxD06lEtu+rsDk3gM6PEKZW4yk8Sazq/EeKUg1m0LJudyMxkGO2DB4g+97Ux+2X3sGbH7T6tGcjPLVLBCjtJv9PpWPZ5AlwfUCj2jE+CVFXhhahsMh05GU6Q3MfoexnMocc7/qZGqCgtYUdF6CDL0yOA6gyHW2ESTBOshN+tw0gXiS5dJH1mXQz5RYzdt8Rx1wOtysDj6KqHCAOW7SkXltaNiw0l39DrT+4fJo3bROvek3Ed4I1uOMccvWv4AUEsDBBQAAAAIAFWii10kHpuirQAAAPgBAAAaAAAAeGwvX3JlbHMvd29ya2Jvb2sueG1sLnJlbHO1kT0OgzAMha8S5QA1UKlDBUxdWCsuEAXzIxISxa4Kty+FAZA6dGGyni1/78lOn2gUd26gtvMkRmsGymTL7O8ApFu0ii7O4zBPahes4lmGBrzSvWoQkii6QdgzZJ7umaKcPP5DdHXdaXw4/bI48A8wvF3oqUVkKUoVGuRMwmi2NsFS4stMlqKoMhmKKpZwWiDiySBtaVZ9sE9OtOd5Fzf3Ra7N4wmu3wxweHT+AVBLAwQUAAAACABVootdZZB5khkBAADPAwAAEwAAAFtDb250ZW50X1R5cGVzXS54bWytk01OwzAQha8SZVslLixYoKYbYAtdcAFjTxqr/pNnWtLbM07aSqASFYVNrHjevM+el6zejxGw6J312JQdUXwUAlUHTmIdIniutCE5SfyatiJKtZNbEPfL5YNQwRN4qih7lOvVM7Ryb6l46XkbTfBNmcBiWTyNwsxqShmjNUoS18XB6x+U6kSouXPQYGciLlhQiquEXPkdcOp7O0BKRkOxkYlepWOV6K1AOlrAetriyhlD2xoFOqi945YaYwKpsQMgZ+vRdDFNJp4wjM+72fzBZgrIyk0KETmxBH/HnSPJ3VVkI0hkpq94IbL17PtBTluDvpHN4/0MaTfkgWJY5s/4e8YX/xvO8RHC7r8/sbzWThp/5ovhP15/AVBLAQIUAxQAAAAIAFWii11Gx01IlQAAAM0AAAAQAAAAAAAAAAAAAACAAQAAAABkb2NQcm9wcy9hcHAueG1sUEsBAhQDFAAAAAgAVaKLXQ0dH7zuAAAAKwIAABEAAAAAAAAAAAAAAIABwwAAAGRvY1Byb3BzL2NvcmUueG1sUEsBAhQDFAAAAAgAVaKLXZlcnCMQBgAAnCcAABMAAAAAAAAAAAAAAIAB4AEAAHhsL3RoZW1lL3RoZW1lMS54bWxQSwECFAMUAAAACABVootdL0wd4aoCAACmCAAAGAAAAAAAAAAAAAAAgIEhCAAAeGwvd29ya3NoZWV0cy9zaGVldDEueG1sUEsBAhQDFAAAAAgAVaKLXXzzo9xRAgAA9gkAAA0AAAAAAAAAAAAAAIABAQsAAHhsL3N0eWxlcy54bWxQSwECFAMUAAAACABVootdl4q7HMAAAAATAgAACwAAAAAAAAAAAAAAgAF9DQAAX3JlbHMvLnJlbHNQSwECFAMUAAAACABVootd6xaKyzYBAAAmAgAADwAAAAAAAAAAAAAAgAFmDgAAeGwvd29ya2Jvb2sueG1sUEsBAhQDFAAAAAgAVaKLXSQem6KtAAAA+AEAABoAAAAAAAAAAAAAAIAByQ8AAHhsL19yZWxzL3dvcmtib29rLnhtbC5yZWxzUEsBAhQDFAAAAAgAVaKLXWWQeZIZAQAAzwMAABMAAAAAAAAAAAAAAIABrhAAAFtDb250ZW50X1R5cGVzXS54bWxQSwUGAAAAAAkACQA+AgAA+BEAAAAA';\nreturn [{ json: { fault, startedAt: Date.now() }, binary: {\n  data: { data: file, fileName: 'inventory.fixture.xlsx', fileExtension: 'xlsx',\n    mimeType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }\n} }];"
+      },
+      "id": "b0eceac5-d6d3-519f-ab29-20fc5caa5adb",
+      "name": "Тестовый набор",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "data",
+        "options": {}
+      },
+      "id": "eb7c3a76-7c54-51bd-965c-b5bb4cca2ae7",
+      "name": "Excel Inventory",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        520,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const products = $input.all().map(item => item.json);\nconst wb = [\n  { id: 'WB-48101', vendorCode: 'HD-BLK-01', units: 60 },\n  { id: 'WB-48101', vendorCode: 'HD-BLK-01', units: 60 },\n  { id: 'WB-48102', vendorCode: 'TS-WHT-02', units: 2 }\n];\nreturn [{ json: { products, wb, ...$('Тестовый набор').first().json } }];"
+      },
+      "id": "0a291a4a-81da-59ae-a33e-b2f2cddfddae",
+      "name": "Заказы Wildberries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const ozon = [\n  { posting_number: 'OZ-1738', offer_id: 'HD-BLK-01', quantity: 60 },\n  { posting_number: 'OZ-1739', offer_id: 'JK-OLV-05', quantity: 4 }\n];\nreturn [{ json: { ...$input.first().json, ozon } }];"
+      },
+      "id": "948d496e-64f9-5ba8-b30a-394760396df0",
+      "name": "Заказы Ozon",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch = $input.first().json;\nconst orders = [\n  ...batch.wb.map(row => ({ channel: 'wb', id: String(row.id), sku: String(row.vendorCode), quantity: Number(row.units) })),\n  ...batch.ozon.map(row => ({ channel: 'ozon', id: String(row.posting_number), sku: String(row.offer_id), quantity: Number(row.quantity) }))\n];\nconst products = batch.products.map(row => ({\n  sku: String(row.sku), name: String(row.name), onHand: Number(row.onHand),\n  reserved: Number(row.reserved), safety: Number(row.safety), threshold: Number(row.threshold)\n}));\nconst invalid = products.some(row => !row.sku || ['onHand', 'reserved', 'safety', 'threshold'].some(key =>\n  !Number.isSafeInteger(row[key]) || row[key] < 0) || row.reserved > row.onHand);\nif (!products.length || invalid || new Set(products.map(row => row.sku)).size !== products.length)\n  throw new Error('В Excel нужны уникальные SKU и корректные целочисленные остатки.');\nreturn [{ json: { ...batch, products, orders } }];"
+      },
+      "id": "f2b03592-35aa-5612-8e02-e014d4c42968",
+      "name": "Нормализация данных",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1300,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch = $input.first().json;\nconst seen = new Set();\nconst duplicates = [];\nconst unique = [];\nfor (const order of batch.orders) {\n  const key = order.channel + ':' + order.id;\n  if (seen.has(key)) duplicates.push(order);\n  else {\n    seen.add(key);\n    unique.push(order);\n  }\n}\nreturn [{ json: { ...batch, unique, duplicates } }];"
+      },
+      "id": "682e9710-34dc-5e93-a45b-dde5da8702e7",
+      "name": "Проверка дубликатов",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1560,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch = $input.first().json;\nconst availableBefore = Object.fromEntries(batch.products.map(product =>\n  [product.sku, Math.max(0, product.onHand - product.reserved - product.safety)]));\nreturn [{ json: { ...batch, availableBefore } }];"
+      },
+      "id": "25a95648-d51b-542d-86d1-ca3fa120072a",
+      "name": "Расчёт доступных остатков",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1820,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch = $input.first().json;\nconst inventory = new Map(batch.products.map(product => [product.sku, { ...product }]));\nconst accepted = [];\nconst rejected = [];\nfor (const order of batch.unique) {\n  const product = inventory.get(order.sku);\n  const available = product ? Math.max(0, product.onHand - product.reserved - product.safety) : 0;\n  if (!product || !order.id || !Number.isSafeInteger(order.quantity) || order.quantity <= 0 ||\n      order.quantity > available) {\n    rejected.push({ ...order, reason: 'insufficient_or_invalid', available });\n    continue;\n  }\n  product.reserved += order.quantity;\n  accepted.push(order);\n}\nconst products = [...inventory.values()];\nconst availableAfter = Object.fromEntries(products.map(product =>\n  [product.sku, Math.max(0, product.onHand - product.reserved - product.safety)]));\nconst critical = products.filter(product => availableAfter[product.sku] <= product.threshold)\n  .map(product => ({ sku: product.sku, available: availableAfter[product.sku] }));\nreturn [{ json: { ...batch, products, accepted, rejected, availableAfter, critical } }];"
+      },
+      "id": "7bb6444e-7881-5ff5-b4ae-6b91f6d6e146",
+      "name": "Проверка резервирования",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch = $input.first().json;\n// Замените адаптер утверждённым HTTP Request только при реальной интеграции.\nconst attempts = [];\nfor (let attempt = 1; attempt <= 3; attempt++) {\n  const status = batch.fault === 'wb' ? 503 : 200;\n  attempts.push({ attempt, status });\n  if (status === 200) break;\n}\nconst ok = attempts.at(-1).status === 200;\nconst result = { ok, attempts, stock: ok ? batch.availableAfter : null, simulated: true };\nreturn [{ json: { ...batch, channels: { ...(batch.channels || {}), wb: result } } }];"
+      },
+      "id": "d0b471f1-f248-572a-9fd1-c3f693bb5e71",
+      "name": "Обновить Wildberries",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2340,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch = $input.first().json;\n// Замените адаптер утверждённым HTTP Request только при реальной интеграции.\nconst attempts = [];\nfor (let attempt = 1; attempt <= 3; attempt++) {\n  const status = batch.fault === 'ozon' ? 503 : 200;\n  attempts.push({ attempt, status });\n  if (status === 200) break;\n}\nconst ok = attempts.at(-1).status === 200;\nconst result = { ok, attempts, stock: ok ? batch.availableAfter : null, simulated: true };\nreturn [{ json: { ...batch, channels: { ...(batch.channels || {}), ozon: result } } }];"
+      },
+      "id": "1c64c36f-c66a-5acd-babb-e579bcd2f518",
+      "name": "Обновить Ozon",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch = $input.first().json;\nconst failed = Object.entries(batch.channels).filter(([, result]) => !result.ok).map(([name]) => name);\nreturn [{ json: { ...batch, failed } }];"
+      },
+      "id": "dd8ace5b-8354-50cf-8e1f-43b2f9887cc1",
+      "name": "Проверка результата",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch = $input.first().json;\nconst text = [\n  'NEXORA StockSync · тестовый запуск',\n  'Резервов: ' + batch.accepted.length,\n  'Отклонено: ' + batch.rejected.length,\n  'Дубликатов: ' + batch.duplicates.length,\n  'Ошибки синхронизации: ' + (batch.failed.join(', ') || 'нет')\n].join('\\n');\nreturn [{ json: { ...batch, notification: { text, delivered: false, mode: 'preview' } } }];"
+      },
+      "id": "6acaa1d1-90ac-5181-b4b0-14aee8742229",
+      "name": "Telegram Notification",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const batch = $input.first().json;\nreturn [{ json: {\n  mode: 'fixture', durationMs: Date.now() - batch.startedAt,\n  status: batch.failed.length ? 'sync_error' : batch.rejected.length ? 'completed_with_rejections' : 'completed',\n  accepted: batch.accepted, rejected: batch.rejected, duplicates: batch.duplicates,\n  availableBefore: batch.availableBefore, availableAfter: batch.availableAfter,\n  critical: batch.critical, marketplaceUpdates: batch.channels, notification: batch.notification\n} }];"
+      },
+      "id": "b1bb0fb8-9fd3-5fbe-9dc3-ef7a35cb4d12",
+      "name": "Execution Log",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3380,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Тестовый набор",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Тестовый набор": {
+      "main": [
+        [
+          {
+            "node": "Excel Inventory",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Excel Inventory": {
+      "main": [
+        [
+          {
+            "node": "Заказы Wildberries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Заказы Wildberries": {
+      "main": [
+        [
+          {
+            "node": "Заказы Ozon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Заказы Ozon": {
+      "main": [
+        [
+          {
+            "node": "Нормализация данных",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Нормализация данных": {
+      "main": [
+        [
+          {
+            "node": "Проверка дубликатов",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Проверка дубликатов": {
+      "main": [
+        [
+          {
+            "node": "Расчёт доступных остатков",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Расчёт доступных остатков": {
+      "main": [
+        [
+          {
+            "node": "Проверка резервирования",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Проверка резервирования": {
+      "main": [
+        [
+          {
+            "node": "Обновить Wildberries",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Обновить Wildberries": {
+      "main": [
+        [
+          {
+            "node": "Обновить Ozon",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Обновить Ozon": {
+      "main": [
+        [
+          {
+            "node": "Проверка результата",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Проверка результата": {
+      "main": [
+        [
+          {
+            "node": "Telegram Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram Notification": {
+      "main": [
+        [
+          {
+            "node": "Execution Log",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": [],
+  "versionId": "b7ab29ef-f6d0-4910-b5d1-b1bd0e0ea406"
+}
