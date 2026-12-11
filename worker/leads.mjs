@@ -50,17 +50,25 @@ function normalize(input) {
 }
 
 async function upstream(url, body, failureCode) {
+  let stage = 'request_setup';
+  let status;
   try {
+    const signal = AbortSignal.timeout(7000);
+    stage = 'fetch';
     const response = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
       redirect: 'error',
-      signal: AbortSignal.timeout(7000)
+      signal
     });
+    status = response.status;
+    stage = 'http_status';
     if (!response.ok) throw new Error('Upstream HTTP error');
+    stage = 'response_json';
     return await response.json();
   } catch {
+    console.warn('nexora_lead_upstream_failure', { code: failureCode, stage, status });
     throw new RequestError(502, failureCode);
   }
 }
