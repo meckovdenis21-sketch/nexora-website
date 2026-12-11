@@ -31,25 +31,39 @@ NEXORA Beauty находится в `demos/nexora-beauty/`. Папка соде�
 
 ### Развернуть тестовый Worker
 
-1. В Cloudflare создайте бесплатный виджет Turnstile и разрешите hostname `nexora-digitalops.github.io`. Скопируйте публичный site key и секрет виджета. При использовании другого домена добавьте его в настройки виджета и задайте его origin в `ALLOWED_ORIGINS`.
-2. Войдите в **тот же Cloudflare-аккаунт**, в котором уже есть Worker `nexora-leads`. Из корня репозитория запустите команды ниже. Убедитесь, что Wrangler показывает нужный аккаунт и URL `https://nexora-leads.nexora-digitalops.workers.dev`. Конфигурация Worker отделена от конфигурации статического сайта.
+1. На компьютере с Node.js 22 или новее откройте терминал и получите ветку PR. Если репозиторий уже клонирован, достаточно переключиться на `feat/lead-intake` и выполнить `git pull --ff-only`.
 
    ```sh
-   npx wrangler login
-   npx wrangler whoami
-   npx wrangler deploy --config worker/wrangler.jsonc
-   npx wrangler secret put TURNSTILE_SECRET_KEY --config worker/wrangler.jsonc
-   npx wrangler secret list --config worker/wrangler.jsonc
+   git clone -b feat/lead-intake https://github.com/nexora-digitalops/nexora-digitalops.github.io.git
+   cd nexora-digitalops.github.io
+   npx wrangler@4 login
+   npx wrangler@4 whoami
    ```
 
-3. В Cloudflare проверьте наличие секретов `TELEGRAM_BOT_TOKEN` и `TELEGRAM_CHAT_ID`, а для первого запуска установите переменную `LEADS_MODE=test`. По умолчанию Worker допускает origin `https://nexora-digitalops.github.io`. Для других окружений `ALLOWED_ORIGINS` принимает список точных origin через запятую. Укажите нужные значения в панели **Settings → Variables and Secrets**. `keep_vars` сохраняет переменные панели при деплое. Секреты остаются в Cloudflare.
-4. В `leads-config.js` оставьте `mode: 'test'` и задайте публичный `siteKey`. При публикации изменения конфигурации обновите версию ссылки на этот файл в `index.html`. На сайте отметьте тестовое согласие и отправьте одну вымышленную заявку. Проверьте появление сообщения с пометкой «ТЕСТ» в настроенном Telegram-чате и подтверждение в браузере.
+2. Проверьте в выводе Wrangler аккаунт и в панели Cloudflare адрес существующего Worker `https://nexora-leads.nexora-digitalops.workers.dev`. Виджет Turnstile уже настроен для hostname `nexora-digitalops.github.io`, его публичный ключ сохранён в `leads-config.js`. Если нужны другие домены, добавьте их в виджет и перечислите точные origin через запятую в переменной Worker `ALLOWED_ORIGINS`. Для этого сайта значение по умолчанию подходит.
+3. Проверьте имена существующих секретов до публикации Worker. Если `TURNSTILE_SECRET_KEY` отсутствует или относится к другому виджету, запустите команду `secret put` и вставьте секрет виджета в интерактивный запрос Wrangler. Команда обновляет только указанный секрет. Значения Telegram повторно вводить не нужно.
+
+   ```sh
+   npx wrangler@4 secret list --config worker/wrangler.jsonc
+   # Только если секрет Turnstile требуется добавить или заменить.
+   npx wrangler@4 secret put TURNSTILE_SECRET_KEY --config worker/wrangler.jsonc
+   ```
+
+4. Соберите и разверните Worker. В конфигурации задан `LEADS_MODE=test`. `keep_vars: true` сохраняет переменные, добавленные через панель Cloudflare, а существующие секреты Worker сохраняются при обычном деплое. Команда повторного просмотра нужна, чтобы сверить наличие всех трёх имён после деплоя.
+
+   ```sh
+   npx wrangler@4 deploy --dry-run --config worker/wrangler.jsonc
+   npx wrangler@4 deploy --config worker/wrangler.jsonc
+   npx wrangler@4 secret list --config worker/wrangler.jsonc
+   ```
+
+5. Сверьте `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TURNSTILE_SECRET_KEY` и режим `test` в панели. После согласования PR, публикации сайта и окончания GitHub Pages Deployment откройте сайт на разрешённом hostname, пройдите Turnstile и отправьте одну вымышленную заявку. Успешная проверка означает, что в настроенном Telegram-чате появилось сообщение с пометкой «ТЕСТ», а сайт показал подтверждение.
 
 Worker принимает `POST /` с JSON до 8 КиБ. Он проверяет origin, тип данных, согласие, поля и результат Turnstile Siteverify, включая hostname и action. Ответ `{ "ok": true }` отправляется только после подтверждения Telegram с идентификатором сообщения. При сетевой ошибке или тайм-ауте доставка может остаться неподтверждённой. Форма не повторяет отправку автоматически. Worker не записывает тело заявки в логи или собственное хранилище. Доставленное сообщение хранится в Telegram.
 
 ### Включение рабочего режима
 
-Переходите к реальным заявкам только после проверки применимости 152-ФЗ и согласования способа хранения и передачи данных. Отдельно проверьте маршруты через Cloudflare и Telegram, требования к локализации, сроки хранения и порядок удаления. Утвердите и опубликуйте документ согласия. Перед включением сайта установите Worker-переменные `LEADS_MODE=live` и `LEADS_CONSENT_VERSION`, затем задайте `mode: 'live'`, HTTPS-адрес утверждённого документа и совпадающую `consentVersion` в `leads-config.js`. Worker отклоняет несовпадающий режим или версию согласия. Тестовый документ `lead-consent.html` служит пояснением для проверки формы.
+Переходите к реальным заявкам только после проверки применимости 152-ФЗ и согласования способа хранения и передачи данных. Отдельно проверьте маршруты через Cloudflare и Telegram, требования к локализации, сроки хранения и порядок удаления. Утвердите и опубликуйте документ согласия. Перед включением сайта задайте `LEADS_MODE=live` в конфигурации Worker и согласованную `LEADS_CONSENT_VERSION` в его переменных, затем задайте `mode: 'live'`, HTTPS-адрес утверждённого документа и совпадающую `consentVersion` в `leads-config.js`. Worker отклоняет несовпадающий режим или версию согласия. Тестовый документ `lead-consent.html` служит пояснением для проверки формы.
 
 ### Проверки без внешних отправок
 
@@ -58,4 +72,4 @@ node --test tests/leads.test.mjs
 python -m http.server 3030
 ```
 
-Проверки Worker подменяют Turnstile и Telegram. При пустом `siteKey` локальный сайт позволяет проверить окно, выбор услуги и тарифа, тестовые данные и состояние отключённой отправки.
+Проверки Worker подменяют Turnstile и Telegram. Для локальной проверки интерфейса используйте подмену API Turnstile и Worker в браузерном тесте. Виджет с ключом из репозитория разрешён только на `nexora-digitalops.github.io`. Проверять реальную доставку следует на этом hostname после настройки Worker и публикации PR.
