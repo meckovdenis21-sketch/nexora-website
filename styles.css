@@ -283,13 +283,8 @@ textarea { display: block; width: 100%; resize: vertical; border: 1px solid #655
 .pricing-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
 .pricing-panel {
   grid-area: prices;
-  display: grid;
-  grid-template-rows: 0fr;
   scroll-margin-top: 16px;
-  transition: grid-template-rows .3s ease;
 }
-.pricing-panel:not([inert]) { grid-template-rows: 1fr; }
-.pricing-clip { min-height: 0; overflow: clip; }
 .pricing-content { padding: 24px 5px 5px; margin-inline: -5px; }
 .pricing-content > p { color: var(--muted); }
 .contact .lead { max-width: 55ch; }
@@ -300,7 +295,7 @@ textarea { display: block; width: 100%; resize: vertical; border: 1px solid #655
   .pricing { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pricing-panel, .pricing-toggle, .pricing-toggle svg { transition: none; }
+  .pricing-toggle, .pricing-toggle svg { transition: none; }
 }
 
 /* Portfolio */

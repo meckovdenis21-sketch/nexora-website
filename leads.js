@@ -26,8 +26,7 @@ if (!live || !ready) {
   note.hidden = false;
   note.textContent = live
     ? 'Приём заявок пока недоступен.'
-    : 'Тестовый режим. Форма использует вымышленные имя, контакт и описание.';
-  for (const key of Object.keys(TEST_LEAD)) fields[key].readOnly = true;
+    : 'Тестовый режим. При отправке используются вымышленные имя, контакт и описание.';
 }
 
 function updateSubmit() {
@@ -99,9 +98,6 @@ for (const button of document.querySelectorAll('[data-lead]')) {
     form.hidden = false;
     fields.service.value = button.dataset.lead;
     fields.plan.value = button.dataset.leadPlan || '';
-    if (!live || !ready) {
-      for (const [key, value] of Object.entries(TEST_LEAD)) fields[key].value = value;
-    }
     syncPlan();
     turnstileToken = '';
     updateSubmit();
@@ -156,7 +152,7 @@ form.addEventListener('submit', async event => {
     const response = await fetch(config.endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(lead),
+      body: JSON.stringify(live ? lead : { ...lead, ...TEST_LEAD }),
       signal: AbortSignal.timeout(20000)
     });
     const result = await response.json();

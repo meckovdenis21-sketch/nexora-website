@@ -31,6 +31,15 @@
   color: var(--text);
   font: inherit;
 }
+#lead-form input::placeholder, #lead-form textarea::placeholder {
+  color: var(--muted);
+  opacity: .8;
+}
+#lead-form select[name="service"]:invalid,
+#lead-form select[name="service"] option[value=""] {
+  color: color-mix(in srgb, var(--muted) 80%, var(--bg));
+}
+#lead-form select[name="service"] option:not([value=""]) { color: var(--text); }
 #lead-form textarea { resize: vertical; }
 .lead-consent { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: baseline; }
 .lead-consent input { accent-color: var(--accent); margin: 0; }
