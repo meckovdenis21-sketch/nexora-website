@@ -29,35 +29,17 @@ NEXORA Beauty находится в `demos/nexora-beauty/`. Папка соде�
 
 Кнопки «Оставить заявку» и «Заказать» открывают форму. Карточка подставляет услугу и, если выбран, тариф. В репозитории включён тестовый режим. Форма заполняет имя, контакт и описание вымышленными значениями и блокирует их редактирование. Без публичного ключа Turnstile кнопка отправки отключена. Worker в режиме `test` принимает только значения из `TEST_LEAD` в `lead-fields.mjs`.
 
-### Развернуть тестовый Worker
+### Развернуть тестовый Worker через GitHub Actions
 
-1. На компьютере с Node.js 22 или новее откройте терминал и получите ветку PR. Если репозиторий уже клонирован, достаточно переключиться на `feat/lead-intake` и выполнить `git pull --ff-only`.
+1. Сначала согласуйте и объедините отдельный PR, который добавляет только `.github/workflows/deploy-worker.yml` в `main`. Публичный сайт при этом сохраняет текущую версию. PR формы №11 можно оставить открытым.
+2. В браузере телефона откройте репозиторий `nexora-digitalops/nexora-digitalops.github.io` и перейдите на вкладку **Actions**. Если кнопки скрыты в мобильной версии, включите «Версия для ПК» в меню браузера.
+3. В списке выберите **Deploy NEXORA leads Worker**. Нажмите **Run workflow**, выберите ветку **main** и подтвердите запуск зелёной кнопкой **Run workflow**. Для запуска нужны права записи в репозиторий.
+4. Откройте появившийся запуск. Зелёное завершение задания **deploy** означает, что прошли тесты, проверка конфигурации, пробная сборка, деплой и сверка имён секретов. Если задание красное, раскройте первый упавший шаг. Имена секретов можно сверить в настройках Worker. Их значения в GitHub или в журнал переносить не нужно.
+5. После согласования и отдельной публикации PR №11 откройте форму на `nexora-digitalops.github.io`. Пройдите Turnstile и отправьте одну вымышленную заявку. Успешная проверка означает, что сайт показал подтверждение, а в настроенном Telegram-чате появилось сообщение с пометкой «ТЕСТ».
 
-   ```sh
-   git clone -b feat/lead-intake https://github.com/nexora-digitalops/nexora-digitalops.github.io.git
-   cd nexora-digitalops.github.io
-   npx wrangler@4 login
-   npx wrangler@4 whoami
-   ```
+Workflow использует секреты репозитория `CLOUDFLARE_API_TOKEN` и `CLOUDFLARE_ACCOUNT_ID`. Токену нужен доступ к выбранному аккаунту Cloudflare и право **Workers Scripts: Edit**. Используется обычный деплой Wrangler к существующему Worker `nexora-leads`, при котором сохраняются секреты. `keep_vars: true` сохраняет дополнительные переменные панели. Workflow сверяет наличие `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` и `TURNSTILE_SECRET_KEY` до и после деплоя и проверяет `LEADS_MODE=test` перед получением доступа к секретам GitHub.
 
-2. Проверьте в выводе Wrangler аккаунт и в панели Cloudflare адрес существующего Worker `https://nexora-leads.nexora-digitalops.workers.dev`. Виджет Turnstile уже настроен для hostname `nexora-digitalops.github.io`, его публичный ключ сохранён в `leads-config.js`. Если нужны другие домены, добавьте их в виджет и перечислите точные origin через запятую в переменной Worker `ALLOWED_ORIGINS`. Для этого сайта значение по умолчанию подходит.
-3. Проверьте имена существующих секретов до публикации Worker. Если `TURNSTILE_SECRET_KEY` отсутствует или относится к другому виджету, запустите команду `secret put` и вставьте секрет виджета в интерактивный запрос Wrangler. Команда обновляет только указанный секрет. Значения Telegram повторно вводить не нужно.
-
-   ```sh
-   npx wrangler@4 secret list --config worker/wrangler.jsonc
-   # Только если секрет Turnstile требуется добавить или заменить.
-   npx wrangler@4 secret put TURNSTILE_SECRET_KEY --config worker/wrangler.jsonc
-   ```
-
-4. Соберите и разверните Worker. В конфигурации задан `LEADS_MODE=test`. `keep_vars: true` сохраняет переменные, добавленные через панель Cloudflare, а существующие секреты Worker сохраняются при обычном деплое. Команда повторного просмотра нужна, чтобы сверить наличие всех трёх имён после деплоя.
-
-   ```sh
-   npx wrangler@4 deploy --dry-run --config worker/wrangler.jsonc
-   npx wrangler@4 deploy --config worker/wrangler.jsonc
-   npx wrangler@4 secret list --config worker/wrangler.jsonc
-   ```
-
-5. Сверьте `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, `TURNSTILE_SECRET_KEY` и режим `test` в панели. После согласования PR, публикации сайта и окончания GitHub Pages Deployment откройте сайт на разрешённом hostname, пройдите Turnstile и отправьте одну вымышленную заявку. Успешная проверка означает, что в настроенном Telegram-чате появилось сообщение с пометкой «ТЕСТ», а сайт показал подтверждение.
+Для деплоя используется фиксированный SHA кода Worker, проверенный в PR №11. Выбор ветки в интерфейсе означает ветку **workflow**, поэтому выбирайте `main`. Для следующего релиза обновите SHA в workflow отдельным проверяемым коммитом. URL Worker — `https://nexora-leads.nexora-digitalops.workers.dev`. Виджет Turnstile разрешён для `nexora-digitalops.github.io`. Для других окружений добавьте hostname в виджет и перечислите разрешённые origin в переменной `ALLOWED_ORIGINS`.
 
 Worker принимает `POST /` с JSON до 8 КиБ. Он проверяет origin, тип данных, согласие, поля и результат Turnstile Siteverify, включая hostname и action. Ответ `{ "ok": true }` отправляется только после подтверждения Telegram с идентификатором сообщения. При сетевой ошибке или тайм-ауте доставка может остаться неподтверждённой. Форма не повторяет отправку автоматически. Worker не записывает тело заявки в логи или собственное хранилище. Доставленное сообщение хранится в Telegram.
 
