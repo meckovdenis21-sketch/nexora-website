@@ -15,8 +15,11 @@
   <title>NEXORA — Telegram-боты и автоматизация для бизнеса</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=pricing-2">
+  <link rel="stylesheet" href="leads.css?v=1">
   <script src="contacts.js" defer></script>
   <script src="app.js?v=pricing-2" defer></script>
+  <script src="leads-config.js?v=1" defer></script>
+  <script type="module" src="leads.js?v=1"></script>
 </head>
 <body>
   <div class="scroll-meter" aria-hidden="true"><span></span></div>
@@ -38,7 +41,8 @@
         <h1>Заявки и запись <em>в Telegram</em></h1>
         <p class="lead">Разрабатываем ботов и интеграции для малого и среднего бизнеса. Клиенты оставляют заявки и выбирают время в чате, а команда получает данные в привычных инструментах.</p>
         <div class="actions">
-          <a class="button primary" href="#contact" data-telegram>Обсудить в Telegram <span aria-hidden="true">→</span></a>
+          <button class="button primary" type="button" data-lead hidden>Оставить заявку <span aria-hidden="true">→</span></button>
+          <a class="button outline" href="#contact" data-telegram>Обсудить в Telegram <span aria-hidden="true">→</span></a>
           <a class="button outline" href="#demo">Посмотреть демо <span aria-hidden="true">↓</span></a>
         </div>
         <p class="hero-price">Telegram-боты <strong>от 5 000 ₽</strong></p>
@@ -64,6 +68,7 @@
           <p>Создадим одностраничный сайт для вашей услуги или продукта с адаптацией под телефон и кнопкой для заявок.</p>
           <div class="product-action">
             <p class="price"><small>от</small> 15 000 ₽</p>
+            <button class="button primary lead-order" type="button" data-lead="landing" hidden>Заказать</button>
             <a class="button outline" href="#contact" data-service="Лендинг">Обсудить лендинг <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -79,6 +84,7 @@
           <p>Разрабатываем ботов, которые собирают заявки, отвечают на вопросы и записывают клиентов.</p>
           <div class="product-action">
             <p class="price"><small>от</small> 5 000 ₽</p>
+            <button class="button primary lead-order" type="button" data-lead="bots" hidden>Заказать</button>
             <a class="button outline" href="#contact" data-service="Telegram-бот">Обсудить бота <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -92,18 +98,21 @@
                   <h4>START</h4>
                   <p class="price"><small>от</small> 5 000 ₽</p>
                   <ul><li>Один основной сценарий.</li><li>Меню и ответы на вопросы.</li><li>Сбор заявок.</li><li>Уведомления.</li></ul>
+                  <button class="button primary lead-order" type="button" data-lead="bots" data-lead-plan="START" hidden>Заказать</button>
                   <a class="button outline" href="#contact" data-plan="START">Обсудить START <span aria-hidden="true">→</span></a>
                 </article>
                 <article class="card featured">
                   <h4>BUSINESS</h4>
                   <p class="price"><small>от</small> 10 000 ₽</p>
                   <ul><li>Несколько сценариев.</li><li>Онлайн-запись.</li><li>Обработка заявок.</li><li>Базовые интеграции.</li></ul>
+                  <button class="button outline lead-order" type="button" data-lead="bots" data-lead-plan="BUSINESS" hidden>Заказать</button>
                   <a class="button primary" href="#contact" data-plan="BUSINESS">Обсудить BUSINESS <span aria-hidden="true">→</span></a>
                 </article>
                 <article class="card">
                   <h4>CUSTOM</h4>
                   <p class="price"><small>от</small> 20 000 ₽</p>
                   <ul><li>Индивидуальные сценарии.</li><li>Сложная бизнес-логика.</li><li>Интеграции.</li><li>Работа с базами данных при необходимости.</li></ul>
+                  <button class="button primary lead-order" type="button" data-lead="bots" data-lead-plan="CUSTOM" hidden>Заказать</button>
                   <a class="button outline" href="#contact" data-plan="CUSTOM">Обсудить CUSTOM <span aria-hidden="true">→</span></a>
                 </article>
               </div>
@@ -116,6 +125,7 @@
           <p>Связываем ботов, CRM, календари и таблицы. Настраиваем уведомления и передачу задач по вашим правилам.</p>
           <div class="product-action">
             <p class="product-quote">Индивидуальный расчёт</p>
+            <button class="button primary lead-order" type="button" data-lead="automation" hidden>Заказать</button>
             <a class="button outline" href="#contact" data-service="Автоматизация бизнеса">Обсудить автоматизацию <span aria-hidden="true">→</span></a>
           </div>
         </article>
@@ -394,5 +404,43 @@
     </section>
   </main>
   <footer class="wrap site-footer"><a class="brand" href="#top"><span class="mark" aria-hidden="true">✦</span>NEXORA</a><span>Business Automation Studio</span><a href="#top">Наверх ↑</a></footer>
+  <dialog id="lead-dialog" aria-labelledby="lead-title">
+    <div class="lead-dialog-head">
+      <h2 id="lead-title">Оставить заявку</h2>
+      <button class="button outline lead-close" type="button" aria-label="Закрыть окно">×</button>
+    </div>
+    <p id="lead-mode-note" hidden></p>
+    <form id="lead-form">
+      <div class="lead-fields">
+        <label>Имя<input name="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+        <label>Telegram или номер телефона<input name="contact" required maxlength="40" placeholder="@username или +7…" autocomplete="off"></label>
+        <label>Услуга
+          <select name="service" required>
+            <option value="">Выберите услугу</option>
+            <option value="landing">Разработка лендингов</option>
+            <option value="bots">Telegram-боты</option>
+            <option value="automation">Автоматизация бизнеса</option>
+          </select>
+        </label>
+        <label id="lead-plan" hidden>Тариф
+          <select name="plan">
+            <option value="">Помогите выбрать</option>
+            <option value="START">START</option>
+            <option value="BUSINESS">BUSINESS</option>
+            <option value="CUSTOM">CUSTOM</option>
+          </select>
+        </label>
+      </div>
+      <label>Описание задачи (необязательно)<textarea name="task" rows="3" maxlength="1000"></textarea></label>
+      <div class="lead-consent">
+        <input id="lead-consent" name="consent" type="checkbox" required>
+        <label for="lead-consent">Даю согласие на обработку персональных данных.</label>
+        <a id="lead-policy" href="lead-consent.html" target="_blank" rel="noopener">Документ о согласии <span aria-hidden="true">↗</span></a>
+      </div>
+      <div id="lead-turnstile"></div>
+      <button id="lead-submit" class="button primary" type="submit" disabled>Отправить заявку</button>
+    </form>
+    <p id="lead-status" role="status" aria-live="polite" tabindex="-1"></p>
+  </dialog>
 </body>
 </html>
