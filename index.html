@@ -17,9 +17,9 @@
   <link rel="stylesheet" href="styles.css?v=pricing-2">
   <link rel="stylesheet" href="leads.css?v=1">
   <script src="contacts.js" defer></script>
-  <script src="app.js?v=pricing-2" defer></script>
+  <script src="app.js?v=3" defer></script>
   <script src="leads-config.js?v=2" defer></script>
-  <script type="module" src="leads.js?v=2"></script>
+  <script type="module" src="leads.js?v=3"></script>
 </head>
 <body>
   <div class="scroll-meter" aria-hidden="true"><span></span></div>
@@ -30,7 +30,6 @@
       <nav aria-label="Основная навигация">
         <a href="#cases">Портфолио</a><a href="#services">Услуги</a><a href="#demo">Демо</a><a href="#contact">Контакты</a>
       </nav>
-      <a class="button small outline" href="#contact" data-telegram>Написать в Telegram <span aria-hidden="true">→</span></a>
     </div>
   </header>
   <main id="main" tabindex="-1">
@@ -42,7 +41,6 @@
         <p class="lead">Разрабатываем ботов и интеграции для малого и среднего бизнеса. Клиенты оставляют заявки и выбирают время в чате, а команда получает данные в привычных инструментах.</p>
         <div class="actions">
           <button class="button primary" type="button" data-lead hidden>Оставить заявку <span aria-hidden="true">→</span></button>
-          <a class="button outline" href="#contact" data-telegram>Обсудить в Telegram <span aria-hidden="true">→</span></a>
           <a class="button outline" href="#demo">Посмотреть демо <span aria-hidden="true">↓</span></a>
         </div>
         <p class="hero-price">Telegram-боты <strong>от 5 000 ₽</strong></p>
@@ -164,12 +162,7 @@
           <div class="actions case-actions">
             <a class="button primary" href="demos/nexora-clean/" target="_blank" rel="noopener">Попробовать демо <span class="case-arrow" aria-hidden="true"></span></a>
             <button class="button outline case-disclosure" type="button" aria-expanded="false" aria-controls="clean-details" data-case-details hidden>Подробнее о проекте <span aria-hidden="true">↓</span></button>
-            <a class="case-contact" href="https://t.me/nexora_digitalops?direct" target="_blank" rel="noopener" data-case-contact>Хочу такую систему <span class="case-arrow" aria-hidden="true"></span></a>
           </div>
-          <p class="case-note" role="status" data-case-copy-status></p>
-          <label class="case-draft" hidden data-case-draft>Текст для заявки в Telegram
-            <textarea rows="3" readonly>Здравствуйте! Хочу обсудить систему наподобие NEXORA Clean для моего бизнеса. Подскажите, с чего начать?</textarea>
-          </label>
         </div>
 
         <div class="case-preview" data-case-gallery aria-label="Скриншоты интерфейса NEXORA Clean">
@@ -229,12 +222,7 @@
           <div class="actions case-actions">
             <a class="button primary" href="demos/nexora-auto/" target="_blank" rel="noopener">Попробовать демо <span class="case-arrow" aria-hidden="true"></span></a>
             <button class="button outline case-disclosure" type="button" aria-expanded="false" aria-controls="auto-details" data-case-details hidden>Подробнее о проекте <span aria-hidden="true">↓</span></button>
-            <a class="case-contact" href="https://t.me/nexora_digitalops?direct" target="_blank" rel="noopener" data-case-contact>Хочу такую систему <span class="case-arrow" aria-hidden="true"></span></a>
           </div>
-          <p class="case-note" role="status" data-case-copy-status></p>
-          <label class="case-draft" hidden data-case-draft>Текст для заявки в Telegram
-            <textarea rows="3" readonly>Здравствуйте! Хочу обсудить систему наподобие NEXORA Auto для моего автосервиса. Как начать?</textarea>
-          </label>
         </div>
         <div class="case-preview" data-case-gallery aria-label="Скриншоты интерфейса NEXORA Auto">
           <figure class="case-screen">
@@ -298,12 +286,7 @@
           <div class="actions case-actions">
             <a class="button primary" href="demos/nexora-beauty/" target="_blank" rel="noopener">Попробовать демо <span class="case-arrow" aria-hidden="true"></span></a>
             <button class="button outline case-disclosure" type="button" aria-expanded="false" aria-controls="beauty-details" data-case-details hidden>Подробнее о проекте <span aria-hidden="true">↓</span></button>
-            <a class="case-contact" href="https://t.me/nexora_digitalops?direct" target="_blank" rel="noopener" data-case-contact>Обсудить аналогичное решение <span class="case-arrow" aria-hidden="true"></span></a>
           </div>
-          <p class="case-note" role="status" data-case-copy-status></p>
-          <label class="case-draft" hidden data-case-draft>Текст для заявки в Telegram
-            <textarea rows="3" readonly>Здравствуйте! Хочу обсудить онлайн-запись и автоматизацию моего салона по примеру NEXORA Beauty.</textarea>
-          </label>
         </div>
         <div class="case-preview" data-case-gallery aria-label="Скриншоты интерфейса NEXORA Beauty">
           <figure class="case-screen">
@@ -383,13 +366,12 @@
       <div class="contact">
         <p class="eyebrow">КОНТАКТЫ</p>
         <h2>Обсудим вашу задачу?</h2>
-        <p class="lead">Напишите в Telegram, какой процесс хотите автоматизировать и какими инструментами уже пользуетесь. При желании заполните короткий бриф.</p>
+        <p class="lead">Опишите, какой процесс хотите автоматизировать. Для подготовки можно заполнить короткий бриф.</p>
         <div id="contact-links" class="actions"></div>
-        <noscript><p><a class="button primary" href="https://t.me/nexora_digitalops?direct">Связаться с NEXORA в Telegram</a></p></noscript>
         <p id="contacts-pending" class="muted" hidden>Контакты студии пока не опубликованы. Бриф можно сохранить для будущего обсуждения.</p>
         <details class="brief" id="brief">
           <summary>Открыть шаблон брифа</summary>
-          <label for="brief-text">Заполните и скопируйте бриф. Откройте диалог в Telegram, вставьте текст и отправьте сообщение.</label>
+          <label for="brief-text">Заполните и скопируйте бриф для обсуждения.</label>
           <textarea id="brief-text" rows="6">Сфера бизнеса:
 Как сейчас работает процесс:
 Что хочется автоматизировать:
