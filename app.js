@@ -5,7 +5,7 @@ const userMessage = document.querySelector('#user-message');
 const options = document.querySelector('#bot-options');
 const restart = document.querySelector('#restart');
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
-const planLinks = document.querySelectorAll('[data-plan]');
+const briefLinks = document.querySelectorAll('[data-plan], [data-service]');
 const brief = document.querySelector('#brief');
 const briefText = document.querySelector('#brief-text');
 const initialBrief = briefText.value;
@@ -121,10 +121,11 @@ if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 }
 document.querySelector('#contacts-pending').hidden = contactLinks.childElementCount > 0;
 
-for (const link of planLinks) {
+for (const link of briefLinks) {
   link.addEventListener('click', () => {
-    const currentText = briefText.value.replace(/^Тариф: (START|BUSINESS|CUSTOM)\n\n/, '');
-    briefText.value = `Тариф: ${link.dataset.plan}\n\n${currentText || initialBrief}`;
+    const currentText = briefText.value.replace(/^(?:Тариф: (?:START|BUSINESS|CUSTOM)|Услуга: Лендинг)\n\n/, '');
+    const selection = link.dataset.service ? `Услуга: ${link.dataset.service}` : `Тариф: ${link.dataset.plan}`;
+    briefText.value = `${selection}\n\n${currentText || initialBrief}`;
     brief.open = true;
     copyStatus.textContent = '';
   });
