@@ -5,12 +5,6 @@ const userMessage = document.querySelector('#user-message');
 const options = document.querySelector('#bot-options');
 const restart = document.querySelector('#restart');
 const dateFormatter = new Intl.DateTimeFormat('ru-RU', { weekday: 'short', day: 'numeric', month: 'long' });
-const briefLinks = document.querySelectorAll('[data-plan], [data-service]');
-const brief = document.querySelector('#brief');
-const briefText = document.querySelector('#brief-text');
-const initialBrief = briefText.value;
-const copyButton = document.querySelector('#copy-brief');
-const copyStatus = document.querySelector('#copy-status');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let chatAnimations = [];
 
@@ -89,34 +83,6 @@ restart.hidden = false;
 restart.addEventListener('click', () => startDemo(true));
 startDemo(false);
 
-const contacts = window.NEXORA_CONTACTS || {};
-const contactLinks = document.querySelector('#contact-links');
-const email = typeof contacts.email === 'string' ? contacts.email.trim() : '';
-
-function addContact(label, url) {
-  const link = document.createElement('a');
-  link.href = url;
-  link.className = 'button primary';
-  link.textContent = label;
-  contactLinks.append(link);
-}
-
-if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-  const encodedEmail = encodeURIComponent(email).replace('%40', '@');
-  addContact('Написать на email →', `mailto:${encodedEmail}?subject=NEXORA%20%E2%80%94%20%D0%B1%D1%80%D0%B8%D1%84`);
-}
-document.querySelector('#contacts-pending').hidden = contactLinks.childElementCount > 0;
-
-for (const link of briefLinks) {
-  link.addEventListener('click', () => {
-    const currentText = briefText.value.replace(/^(?:Тариф: (?:START|BUSINESS|CUSTOM)|Услуга: (?:Лендинг|Telegram-бот|Автоматизация бизнеса))\n\n/, '');
-    const selection = link.dataset.service ? `Услуга: ${link.dataset.service}` : `Тариф: ${link.dataset.plan}`;
-    briefText.value = `${selection}\n\n${currentText || initialBrief}`;
-    brief.open = true;
-    copyStatus.textContent = '';
-  });
-}
-
 const pricingToggle = document.querySelector('.pricing-toggle');
 const pricingPanel = document.querySelector('#pricing');
 
@@ -142,19 +108,6 @@ function openPricingFromHash() {
 
 window.addEventListener('hashchange', openPricingFromHash);
 openPricingFromHash();
-
-copyButton.hidden = false;
-copyButton.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText(briefText.value);
-    copyStatus.textContent = 'Бриф скопирован.';
-  } catch {
-    briefText.focus();
-    briefText.select();
-    copyStatus.textContent = 'Текст выделен. Скопируйте его с клавиатуры или через меню устройства.';
-  }
-});
-briefText.addEventListener('input', () => { copyStatus.textContent = ''; });
 
 const hero = document.querySelector('.hero');
 const heroLight = document.querySelector('.hero-light');
