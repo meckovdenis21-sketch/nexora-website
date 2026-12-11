@@ -142,7 +142,9 @@ form.addEventListener('submit', async event => {
   };
   const error = fieldError(lead);
   if (error || !turnstileToken) {
-    status.textContent = error || 'Пройдите проверку от спама.';
+    status.textContent = error === 'Укажите Telegram в формате @username или номер телефона.'
+      ? 'Укажите имя пользователя в формате @username или номер телефона.'
+      : error || 'Пройдите проверку от спама.';
     return;
   }
   submitting = true;
@@ -176,7 +178,7 @@ form.addEventListener('submit', async event => {
     form.hidden = true;
     status.textContent = live
       ? 'Спасибо! Ваша заявка принята. Мы свяжемся с вами в ближайшее время'
-      : 'Telegram подтвердил приём тестовой заявки.';
+      : 'Тестовая заявка принята.';
     status.focus();
   } catch {
     status.textContent = 'Не удалось подтвердить отправку. Проверьте соединение и попробуйте позже.';
