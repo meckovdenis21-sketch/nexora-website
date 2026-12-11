@@ -163,8 +163,8 @@ form.addEventListener('submit', async event => {
         challenge_required: 'Пройдите проверку от спама и повторите отправку.',
         challenge_rejected: 'Проверка от спама не подтверждена. Повторите проверку.',
         challenge_unavailable: 'Сервис проверки от спама недоступен. Попробуйте позже.',
-        delivery_unconfirmed: 'Telegram не подтвердил доставку. Если заявка срочная, напишите нам в Telegram.',
-        unconfigured: 'Приём заявок временно недоступен. Напишите нам в Telegram.',
+        delivery_unconfirmed: 'Не удалось подтвердить доставку заявки.',
+        unconfigured: 'Приём заявок временно недоступен. Попробуйте позже.',
         mode_mismatch: 'Обновите страницу и откройте форму ещё раз.'
       };
       const message = Object.hasOwn(guidance, result?.code) ? guidance[result.code] : '';
@@ -179,7 +179,7 @@ form.addEventListener('submit', async event => {
       : 'Telegram подтвердил приём тестовой заявки.';
     status.focus();
   } catch {
-    status.textContent = 'Не удалось подтвердить отправку. Проверьте соединение или свяжитесь с нами в Telegram.';
+    status.textContent = 'Не удалось подтвердить отправку. Проверьте соединение и попробуйте позже.';
   } finally {
     submitting = false;
     form.removeAttribute('aria-busy');
