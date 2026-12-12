@@ -87,9 +87,19 @@ function start({ company, theme, brands, services, statuses, transitions, text }
   const link = (label, route, kind = '') => `<a class="button ${kind}" href="#${route}">${label.replace(" ↗", arrow)}</a>`;
   const option = (value, label, active) => `<option value="${esc(value)}" ${value === active ? 'selected' : ''}>${esc(label)}</option>`;
   const serviceOptions = value => option('', 'Выберите услугу', value) + option('diagnostics', 'Не знаю, что сломалось — нужна диагностика', value) + services.filter(item => item[0] !== 'diagnostics').map(item => option(item[0],item[1],value)).join('');
-  const field = (label, name, value, attrs = '') => `<label class="field">${label}<input name="${name}" value="${esc(value)}" ${attrs}></label>`;
+  const demoFields = Object.freeze({
+    model: 'Демо-модель',
+    problem: 'Тестовый симптом: шум при торможении.',
+    master: 'Мастер смены А',
+    comment: 'Тестовое сообщение о ремонте.',
+    internal: 'Внутренняя заметка для демонстрации.',
+    title: 'Проверка тормозной системы'
+  });
+  const demoValue = (name, value) => !live && Object.hasOwn(demoFields, name) ? demoFields[name] : value;
+  const demoReadonly = name => !live && Object.hasOwn(demoFields, name) ? 'readonly' : '';
+  const field = (label, name, value, attrs = '') => `<label class="field">${label}<input name="${name}" value="${esc(demoValue(name, value))}" ${attrs} ${demoReadonly(name)}></label>`;
   const row = (label, value, cls = '') => `<div class="line"><span>${label}</span><strong class="${cls}">${value}</strong></div>`;
-  const textarea = (label, name, value, max) => `<label class="field">${label}<textarea name="${name}" maxlength="${max}">${esc(value)}</textarea></label>`;
+  const textarea = (label, name, value, max) => `<label class="field">${label}<textarea name="${name}" maxlength="${max}" ${demoReadonly(name)}>${esc(demoValue(name, value))}</textarea></label>`;
   const submit = (label, extra='') => `<button class="primary" type="submit" ${extra}>${label.replace(' ↗',arrow)}</button>`;
 
   function estimate(id) {
@@ -166,7 +176,7 @@ function start({ company, theme, brands, services, statuses, transitions, text }
       () => `<label class="field">Марка<select aria-label="Марка" name="brand" required>${option('','Выберите марку',draft.brand)}${brands.map(brand=>option(brand,brand,draft.brand)).join('')}</select></label>`,
       () => `<div class="pair">${field('Модель','model',draft.model,'required maxlength="60"')}${field('Год','year',draft.year,`required type="number" min="1950" max="${maxYear}"`)}</div>`,
       () => `<label class="field">Услуга<select aria-label="Услуга" name="service" required>${serviceOptions(draft.service)}</select></label>`,
-      () => textarea(live ? 'Опишите симптомы без контактных данных' : 'Опишите вымышленные симптомы без персональных данных','problem',draft.problem,600),
+      () => textarea(live ? 'Опишите симптомы без контактных данных' : 'Вымышленное описание симптомов','problem',draft.problem,600),
       () => estimate(draft.service),
       () => field('Желаемые дата и время','desired',draft.desired,`type="datetime-local" required min="${minDate}"`) + '<p class="muted">Это пожелание. Время подтвердит администратор.</p>',
       () => row('Автомобиль',esc(car(draft))) + row('Услуга',esc(serviceName(draft))) + row('Желаемое время',esc(date(draft.desired))) + `<p class="muted">${live ? 'Сохраните код и секрет заказа после отправки.' : 'Заявка будет видна в демонстрационной панели этого браузера.'}</p>`
@@ -295,8 +305,12 @@ function start({ company, theme, brands, services, statuses, transitions, text }
     if (live && auth) local.orders = await api('admin/orders','GET',null,true);
   }
 
+  function demoFormData(form) {
+    return Object.fromEntries(Array.from(new FormData(form), ([name, value]) => [name, demoValue(name, value)]));
+  }
+
   async function submitForm(form) {
-    const data = Object.fromEntries(new FormData(form));
+    const data = demoFormData(form);
     switch (form.dataset.form) {
       case 'book': {
         if (data.desired && data.desired < minDate) throw Error('Выберите желаемое время в будущем.');
@@ -398,7 +412,7 @@ function start({ company, theme, brands, services, statuses, transitions, text }
     if (Object.hasOwn(botActions,action)) { botReply(action); return; }
     switch (action) {
       case 'hide-secret': showCredentials = false; break;
-      case 'back': Object.assign(draft,Object.fromEntries(new FormData(view.querySelector('form')))); step--; break;
+      case 'back': Object.assign(draft,demoFormData(view.querySelector('form'))); step--; break;
       case 'ticket': selected = value; break;
       case 'close': selected = ''; break;
       case 'group': dashboardGroup = value; filterStatus = ''; break;

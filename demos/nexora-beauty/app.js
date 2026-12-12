@@ -1,6 +1,6 @@
 import { connect, dateText, labels, money, shift } from './data.js';
 import { button, el, field, muted, row, select, submit } from './ui.js';
-import { adminPanel } from './admin.js';
+import { adminPanel } from './admin.js?v=privacy-hold';
 
 const dialog = document.querySelector('#dialog');
 const panel = document.querySelector('#panel');

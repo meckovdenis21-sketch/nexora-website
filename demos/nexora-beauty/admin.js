@@ -70,14 +70,14 @@ export async function adminPanel(host, db, initial, run, refreshSite) {
   }
   function services() {
     return el('div', { class: 'admin-layout' }, catalog.services.map(item => {
-      const title = el('input', { value: item.name, required: true, maxlength: 80 });
+      const title = el('input', { value: item.name, required: true, maxlength: 80, readonly: db.demo });
       const price = el('input', { type: 'number', min: 0, max: 1000000, required: true, value: item.price });
       const duration = el('input', { type: 'number', min: 15, max: 480, step: 15, required: true, value: item.duration });
       return el('form', { class: 'visit', onsubmit: event => {
         event.preventDefault();
         run(async () => {
           if (!title.value.trim()) throw new Error('Укажите название услуги.');
-          await db.service(item.id, { name: title.value.trim(), price: Number(price.value), duration: Number(duration.value) });
+          await db.service(item.id, { name: db.demo ? item.name : title.value.trim(), price: Number(price.value), duration: Number(duration.value) });
           catalog = await db.catalog();
           await refreshSite();
           render();
