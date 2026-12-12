@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.repository == 'nexora-digitalops/nexora-digitalops.github.io' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/security/compliance-audit')
+    if: github.repository == 'nexora-digitalops/nexora-digitalops.github.io' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
