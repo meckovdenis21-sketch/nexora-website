@@ -1,4 +1,4 @@
-name: Deploy NEXORA leads Worker
+name: Deploy NEXORA intake lock
 
 on:
   workflow_dispatch:
@@ -25,8 +25,7 @@ jobs:
       - name: Check out the reviewed Worker revision
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          # Commit in PR #11 with the Worker, tests and test-mode configuration.
-          ref: a82cc22b7863d7f252a4325bf8d963a9d9d2d19b
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -46,7 +45,7 @@ jobs:
           JS
           npx --yes wrangler@4.173.1 deploy --dry-run --config worker/wrangler.jsonc
 
-      - name: Verify secret names and deploy test Worker
+      - name: Deploy intake lock and verify secret names
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -54,16 +53,24 @@ jobs:
           : "${CLOUDFLARE_API_TOKEN:?Set the CLOUDFLARE_API_TOKEN repository secret}"
           : "${CLOUDFLARE_ACCOUNT_ID:?Set the CLOUDFLARE_ACCOUNT_ID repository secret}"
 
-          check_secret_names() {
-            npx --offline --yes wrangler@4.173.1 secret list --format json --config worker/wrangler.jsonc | node --input-type=module -e '
-              import assert from "node:assert/strict";
-              import { readFileSync } from "node:fs";
-              const names = new Set(JSON.parse(readFileSync(0, "utf8")).map(entry => entry.name));
-              for (const name of ["TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "TURNSTILE_SECRET_KEY"]) {
-                assert.ok(names.has(name), "Missing Worker secret binding: " + name);
-              }
-            '
+          secret_names() {
+            npx --offline --yes wrangler@4.173.1 secret list --format json --config worker/wrangler.jsonc |
+              node -e 'const fs = require("node:fs"); process.stdout.write(JSON.stringify(JSON.parse(fs.readFileSync(0)).map(x => x.name).sort()));'
           }
-          check_secret_names
+          before="$(secret_names)"
           npx --offline --yes wrangler@4.173.1 deploy --config worker/wrangler.jsonc
-          check_secret_names
+          after="$(secret_names)"
+          if [[ "$before" != "$after" ]]; then
+            echo "Worker secret bindings changed." >&2
+            exit 1
+          fi
+
+      - name: Verify public intake is paused
+        run: |
+          endpoint=https://nexora-leads.nexora-digitalops.workers.dev/
+          origin='Origin: https://nexora-digitalops.github.io'
+          for method in OPTIONS POST; do
+            code="$(curl -sS --max-time 15 -o "${RUNNER_TEMP}/intake-response.json" -w '%{http_code}'               -X "$method" -H "$origin" "$endpoint")"
+            test "$code" = 503
+            node -e 'const a=require("node:assert/strict"); const f=require("node:fs"); a.deepEqual(JSON.parse(f.readFileSync(process.argv[1])), {ok:false, code:"intake_paused"});' "${RUNNER_TEMP}/intake-response.json"
+          done
